@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Study Challenge ✈️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FLIGHT STUDY CHALLENGE — Enhanced Styles v2.0
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --sky: #c8e8ff;
+  --sky-mid: #a0d4f5;
+  --sky-deep: #5db8ea;
+  --cloud: #f0f8ff;
+  --seat-blue: #3a7bd5;
+  --seat-light: #6fa3e8;
+  --floor: #c9a97a;
+  --floor-dark: #a0825a;
+  --wall: #e8d5b0;
+  --wall-dark: #d4c09a;
+  --window-frame: #b08050;
+  --window-sky: #87ceeb;
+  --text-dark: #2c1810;
+  --text-mid: #5a3e2b;
+  --text-light: #8b6a50;
+  --accent-gold: #f5a623;
+  --accent-coral: #ff6b6b;
+  --accent-mint: #4ecdc4;
+  --accent-lavender: #9b59b6;
+  --btn-primary: #3a7bd5;
+  --btn-success: #27ae60;
+  --btn-danger: #e74c3c;
+  --progress-bg: #dde8f5;
+  --shadow-soft: 0 4px 20px rgba(0,0,0,0.12);
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.1);
+  --border-r: 16px;
+  --border-r-sm: 10px;
+  --font-body: 'Nunito', sans-serif;
+  --font-display: 'Pacifico', cursive;
+  --transition: 0.3s ease;
+  /* Cabin roaming */
+  --cabin-width: 2400px;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  --sky: #1a2a4a;
+  --sky-mid: #1e3560;
+  --sky-deep: #0f2040;
+  --cloud: #2a3550;
+  --wall: #2a2030;
+  --wall-dark: #1e1828;
+  --floor: #3a2a1a;
+  --floor-dark: #2a1a0a;
+  --window-sky: #0a1a3a;
+  --text-dark: #f0e8dc;
+  --text-mid: #c8b8a8;
+  --text-light: #a09080;
+  --progress-bg: #1a2a4a;
+}
+
+/* ---------- Base Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sky-mid) 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+  overflow-x: hidden;
+  transition: background 0.5s;
+}
+
+/* ---------- Screen Manager ---------- */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ============================================================
+   SCREEN 1: LANDING / COUNTRY SELECTION
+   ============================================================ */
+#screen-landing {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+}
+#screen-landing.active { display: flex; }
+
+.cloud-layer {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: hidden; z-index: 0;
+}
+.cloud-puff {
+  position: absolute;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50px;
+  animation: floatCloud linear infinite;
+}
+.cloud-puff::before, .cloud-puff::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+}
+@keyframes floatCloud {
+  from { transform: translateX(-200px); }
+  to   { transform: translateX(110vw); }
+}
+
+.landing-card {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  padding: 2.5rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: var(--shadow-soft);
+  position: relative; z-index: 1;
+  text-align: center;
+}
+.landing-card h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  color: var(--seat-blue);
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+.landing-card .tagline {
+  font-size: 1rem;
+  color: var(--text-mid);
+  margin-bottom: 1.8rem;
+}
+.big-plane-emoji {
+  font-size: 4rem;
+  display: block;
+  margin: 0 auto 1rem;
+  animation: planeBob 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+@keyframes planeBob {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50%       { transform: translateY(-8px) rotate(5deg); }
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+  text-align: left;
+}
+.form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-r-sm);
+  border: 2px solid #dde8f5;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-dark);
+  background: white;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%235a3e2b' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color var(--transition);
+}
+.form-group select:focus {
+  outline: none;
+  border-color: var(--seat-blue);
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #ff9a3c, #ff6b35);
+  color: white;
+  border-radius: 20px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 2px 8px rgba(255,107,53,0.35);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--border-r-sm);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+.btn:active { transform: translateY(0) scale(0.97); }
+.btn-primary   { background: var(--btn-primary); color: white; box-shadow: 0 3px 12px rgba(58,123,213,0.4); }
+.btn-success   { background: var(--btn-success); color: white; box-shadow: 0 3px 12px rgba(39,174,96,0.4); }
+.btn-danger    { background: var(--btn-danger);  color: white; box-shadow: 0 3px 12px rgba(231,76,60,0.4); }
+.btn-ghost     { background: rgba(58,123,213,0.1); color: var(--seat-blue); border: 2px solid var(--seat-blue); }
+.btn-gold      { background: linear-gradient(135deg,#f5a623,#e8900a); color: white; box-shadow: 0 3px 12px rgba(245,166,35,0.45); }
+.btn-full      { width: 100%; }
+.btn-lg        { padding: 1rem 2rem; font-size: 1.1rem; }
+.btn-sm        { padding: 0.5rem 1rem; font-size: 0.85rem; }
+
+/* Dark mode toggle */
+.dark-toggle {
+  position: fixed; top: 1rem; right: 1rem; z-index: 100;
+  background: rgba(255,255,255,0.8);
+  border: none; border-radius: 50%;
+  width: 44px; height: 44px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+}
+.dark-toggle:hover { transform: scale(1.1); }
+
+/* ============================================================
+   SCREEN 2: WHEEL SPIN
+   ============================================================ */
+#screen-wheel {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+}
+#screen-wheel.active { display: flex; }
+
+.wheel-header { text-align: center; margin-bottom: 1.5rem; }
+.wheel-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  color: white;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.route-chip {
+  display: inline-block;
+  background: rgba(255,255,255,0.9);
+  border-radius: 20px;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--seat-blue);
+  margin-top: 0.5rem;
+}
+
+.wheel-wrap {
+  position: relative;
+  margin: 1rem auto;
+  display: flex; align-items: center; justify-content: center;
+}
+.wheel-pointer {
+  position: absolute;
+  top: -18px; left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 28px solid #e74c3c;
+  z-index: 10;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+#spin-wheel {
+  border-radius: 50%;
+  border: 8px solid white;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.3), inset 0 0 0 4px rgba(255,255,255,0.2);
+  transition: transform 4s cubic-bezier(0.17,0.67,0.12,0.99);
+  cursor: pointer;
+}
+
+.result-panel {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 1.5rem;
+  max-width: 400px; width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  margin-top: 1.5rem;
+  animation: slideUp 0.4s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.result-panel .dest-flag { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+.result-panel .dest-name { font-size: 1.6rem; font-weight: 800; color: var(--seat-blue); }
+.result-panel .flight-info {
+  display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+  font-size: 0.95rem; color: var(--text-mid);
+  margin: 0.8rem 0;
+}
+.flight-duration {
+  font-size: 2rem; font-weight: 900;
+  color: var(--accent-coral);
+}
+.flight-duration span { font-size: 1rem; font-weight: 600; color: var(--text-mid); }
+
+/* ============================================================
+   SCREEN 3: CHARACTER CUSTOMIZATION
+   ============================================================ */
+#screen-character {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+}
+#screen-character.active { display: flex; }
+
+.char-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 24px;
+  padding: 2rem;
+  max-width: 520px; width: 100%;
+  box-shadow: var(--shadow-soft);
+}
+.char-card h2 {
+  font-family: var(--font-display);
+  color: var(--seat-blue);
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+#char-display {
+  width: 160px; height: 200px;
+  margin: 0 auto 1.5rem;
+  position: relative;
+  background: linear-gradient(180deg, #e8f4ff 0%, #d0e8f8 100%);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid #dde8f5;
+}
+
+.option-section h3 {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+  margin-bottom: 0.6rem;
+}
+.option-grid {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+.opt-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 20px;
+  border: 2px solid #dde8f5;
+  background: white;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.opt-btn:hover  { border-color: var(--seat-blue); color: var(--seat-blue); }
+.opt-btn.active { background: var(--seat-blue); color: white; border-color: var(--seat-blue); }
+
+/* Color swatches for outfit */
+.color-swatch {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 3px solid #dde8f5;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-block;
+}
+.color-swatch.active { border-color: var(--seat-blue); box-shadow: 0 0 0 3px rgba(58,123,213,0.3); transform: scale(1.15); }
+.color-swatch:hover  { transform: scale(1.1); }
+
+/* ============================================================
+   SCREEN 4: STUDY / AIRPLANE CABIN (MAIN GAME)
+   ============================================================ */
+#screen-study {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+}
+#screen-study.active { display: flex; }
+
+/* ---- REALISTIC AIRPLANE CABIN ---- */
+.cabin-outer {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-height: 55vh;
+  background: linear-gradient(180deg, #d4c8b8 0%, #c8b89a 100%);
+}
+
+/* Viewport that clips the wide scrollable cabin */
+.cabin-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* The actual wide scrollable cabin interior */
+.cabin-interior {
+  position: absolute;
+  top: 0; left: 0;
+  width: var(--cabin-width);
+  height: 100%;
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+/* Cabin ceiling arch shape */
+.cabin-ceiling-arch {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 45px;
+  background: linear-gradient(180deg, #b8a890 0%, #cfc2ab 100%);
+  border-bottom: 2px solid rgba(0,0,0,0.1);
+}
+
+/* Ceiling lights strip */
+.ceiling-light-strip {
+  position: absolute;
+  top: 12px; left: 0; right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,220,0.9) 0px, rgba(255,255,220,0.9) 30px,
+    transparent 30px, transparent 80px
+  );
+  filter: blur(2px);
+}
+
+/* Overhead bin panels */
+.bin-panel-row {
+  position: absolute;
+  top: 45px; left: 0; right: 0;
+  height: 55px;
+  display: flex;
+}
+.bin-panel {
+  flex: 0 0 120px;
+  height: 100%;
+  background: linear-gradient(180deg, #d8cdb8 0%, #c8b89a 100%);
+  border-right: 2px solid rgba(0,0,0,0.08);
+  border-bottom: 3px solid rgba(0,0,0,0.12);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.bin-panel::before {
+  content: '';
+  position: absolute;
+  bottom: 6px; left: 10px; right: 10px;
+  height: 28px;
+  background: linear-gradient(180deg, #e8dcc8 0%, #d0c0a8 100%);
+  border-radius: 4px 4px 0 0;
+  border: 1px solid rgba(0,0,0,0.15);
+}
+.bin-handle {
+  position: absolute;
+  bottom: 10px; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 6px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 3px;
+  z-index: 1;
+}
+
+/* Windows row — positioned left side of each section */
+.window-row-3d {
+  position: absolute;
+  top: 48px; left: 0; right: 0;
+  height: 90px;
+  pointer-events: none;
+}
+.airplane-window-3d {
+  position: absolute;
+  width: 68px; height: 80px;
+  border-radius: 50% 50% 48% 48% / 42% 42% 58% 58%;
+  background: linear-gradient(180deg, #a8d8f0 0%, #87ceeb 40%, #c8e8f8 100%);
+  border: 6px solid #9a7855;
+  overflow: hidden;
+  box-shadow: inset 0 3px 10px rgba(255,255,255,0.6), 0 2px 8px rgba(0,0,0,0.25);
+}
+.airplane-window-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 60%);
+  border-radius: inherit;
+}
+.window-cloud-3d {
+  position: absolute;
+  background: rgba(255,255,255,0.8);
+  border-radius: 20px;
+  animation: windowCloud3d linear infinite;
+}
+@keyframes windowCloud3d {
+  from { right: -80px; }
+  to   { right: 110%; }
+}
+
+/* Central aisle */
+.aisle-floor {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+}
+.aisle-center {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 100%;
+  background: linear-gradient(180deg, #b8a078 0%, #a0885c 100%);
+  /* Aisle lane marking */
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent 68px,
+    rgba(255,255,255,0.12) 68px, rgba(255,255,255,0.12) 70px
+  );
+}
+.floor-left, .floor-right {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  background: linear-gradient(180deg, #c8a870 0%, #b09058 100%);
+}
+.floor-left { left: 0; right: calc(50% + 70px); }
+.floor-right { left: calc(50% + 70px); right: 0; }
+
+/* Seat rows container */
+.seat-rows-container {
+  position: absolute;
+  top: 100px;
+  left: 0; right: 0;
+  bottom: 60px;
+  display: flex;
+  gap: 0;
+}
+
+/* A single row section (left seats + aisle + right seats) */
+.seat-row-section {
+  display: flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+  width: 200px;
+  padding: 0 8px;
+  justify-content: center;
+  gap: 4px;
+}
+.seat-group {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+}
+.seat-group-aisle {
+  width: 140px;
+  flex-shrink: 0;
+}
+.single-seat-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  position: relative;
+}
+.single-seat-wrap:hover .pax-bubble-hover { opacity: 1; }
+
+/* Small hover name tag */
+.pax-bubble-hover {
+  position: absolute;
+  top: -28px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.7);
+  color: white;
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+/* Player position indicator in aisle */
+.player-avatar {
+  position: absolute;
+  bottom: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  transition: left 0.3s ease-out;
+  cursor: default;
+}
+.player-avatar svg {
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+}
+
+/* Walking animation */
+@keyframes playerWalk {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-4px); }
+}
+.player-avatar.walking { animation: playerWalk 0.4s ease infinite; }
+
+/* Roaming controls */
+.roam-controls {
+  position: absolute;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 30;
+}
+.roam-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  border: 2px solid rgba(58,123,213,0.4);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: all 0.15s;
+  user-select: none;
+}
+.roam-btn:active { transform: scale(0.9); background: var(--seat-blue); color: white; }
+
+/* ---- FLIGHT STATUS PANEL ---- */
+.status-panel {
+  background: rgba(255,255,255,0.96);
+  border-top: 3px solid #dde8f5;
+  padding: 1.2rem;
+  position: relative; z-index: 10;
+}
+.route-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-mid);
+  margin-bottom: 1rem;
+}
+.route-display .plane-icon { font-size: 1.2rem; }
+
+.progress-track {
+  background: var(--progress-bg);
+  border-radius: 10px;
+  height: 18px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #3a7bd5, #4ecdc4);
+  transition: width 1s linear;
+  position: relative;
+  min-width: 30px;
+}
+.progress-plane {
+  position: absolute;
+  right: -12px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+}
+.progress-labels {
+  display: flex; justify-content: space-between;
+  font-size: 0.8rem; color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+.timer-big {
+  font-size: clamp(2.8rem, 8vw, 4rem);
+  font-weight: 900;
+  color: var(--seat-blue);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.timer-label {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+.timer-controls {
+  display: flex; gap: 0.8rem; justify-content: center;
+  margin-bottom: 0.8rem;
+}
+
+/* Pause modal overlay */
+.pause-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 200;
+  align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.pause-overlay.visible { display: flex; }
+.pause-modal {
+  background: white;
+  border-radius: 24px;
+  padding: 2rem;
+  max-width: 380px; width: 100%;
+  text-align: center;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.3);
+  animation: popIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+.pause-modal h3 {
+  font-family: var(--font-display);
+  color: var(--seat-blue);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.pause-options {
+  display: grid; gap: 0.7rem;
+}
+.pause-opt {
+  padding: 0.9rem;
+  border-radius: var(--border-r-sm);
+  border: 2px solid #dde8f5;
+  background: white;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 0.8rem;
+  transition: all 0.15s;
+}
+.pause-opt:hover { border-color: var(--seat-blue); background: #f0f7ff; }
+.pause-opt .pause-icon { font-size: 1.6rem; }
+
+/* Action character display in pause modal */
+.pause-char-display {
+  width: 140px; height: 180px;
+  margin: 0 auto 1rem;
+  background: linear-gradient(180deg, #e8f4ff 0%, #d0e8f8 100%);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #dde8f5;
+}
+
+/* Passenger dialogue bubble */
+.dialogue-bubble {
+  position: absolute;
+  background: white;
+  border-radius: 14px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  box-shadow: var(--shadow-card);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 50;
+  max-width: 160px;
+  text-align: center;
+  transition: opacity 0.3s;
+}
+.dialogue-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px; left: 50%;
+  transform: translateX(-50%);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid white;
+}
+.dialogue-bubble.show { opacity: 1; }
+
+/* Passenger interaction modal */
+.pax-modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 150;
+  align-items: flex-end; justify-content: center;
+  padding: 1rem;
+}
+.pax-modal-overlay.visible { display: flex; }
+.pax-modal {
+  background: white;
+  border-radius: 24px 24px 16px 16px;
+  padding: 1.5rem;
+  max-width: 360px; width: 100%;
+  animation: slideUp 0.3s ease;
+}
+.pax-modal-header {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.pax-modal-emoji { font-size: 2.5rem; }
+.pax-modal-name { font-size: 1.1rem; font-weight: 800; color: var(--seat-blue); }
+.pax-modal-doing { font-size: 0.85rem; color: var(--text-light); }
+.pax-chat-lines { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+.chat-line { padding: 0.6rem 0.9rem; border-radius: 12px; font-size: 0.9rem; font-weight: 700; }
+.chat-pax  { background: #f0f7ff; color: var(--text-dark); align-self: flex-start; }
+.chat-me   { background: var(--seat-blue); color: white; align-self: flex-end; }
+.pax-reply-options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pax-reply-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 20px;
+  border: 2px solid var(--seat-blue);
+  background: white;
+  color: var(--seat-blue);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pax-reply-btn:hover { background: var(--seat-blue); color: white; }
+
+/* Flight attendant service modal */
+.fa-modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 180;
+  align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.fa-modal-overlay.visible { display: flex; }
+.fa-modal {
+  background: white;
+  border-radius: 24px;
+  padding: 2rem;
+  max-width: 360px; width: 100%;
+  text-align: center;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.3);
+  animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.fa-emoji { font-size: 3.5rem; display: block; margin-bottom: 0.8rem;
+  animation: faWalk 1s ease-in-out infinite alternate; }
+@keyframes faWalk {
+  from { transform: translateX(-6px) rotate(-3deg); }
+  to   { transform: translateX(6px) rotate(3deg); }
+}
+.fa-modal h3 { font-family: var(--font-display); color: var(--seat-blue); font-size: 1.4rem; margin-bottom: 0.5rem; }
+.fa-modal p { color: var(--text-mid); font-size: 0.95rem; margin-bottom: 1.2rem; line-height: 1.5; }
+.fa-btns { display: flex; gap: 0.8rem; justify-content: center; }
+
+/* Flight announcement toast — styled differently from regular toast */
+.announcement-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: linear-gradient(90deg, #1a3a6e, #2a5ab0);
+  color: white;
+  text-align: center;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  z-index: 500;
+  transform: translateY(-100%);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  letter-spacing: 0.03em;
+}
+.announcement-bar.show { transform: translateY(0); }
+
+/* Did-you-know toast */
+.fact-toast {
+  position: fixed;
+  bottom: 1.5rem; right: 1rem;
+  max-width: 280px;
+  background: linear-gradient(135deg, #1a3a6e, #2a5ab0);
+  color: white;
+  padding: 0.9rem 1.2rem;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  z-index: 400;
+  transform: translateX(320px);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+.fact-toast.show { transform: translateX(0); }
+.fact-toast .fact-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+/* ============================================================
+   SCREEN 5: COMPLETION / REWARD
+   ============================================================ */
+#screen-reward {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+#screen-reward.active { display: flex; }
+
+.reward-card {
+  background: rgba(255,255,255,0.96);
+  border-radius: 28px;
+  padding: 2.5rem 2rem;
+  max-width: 440px; width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  position: relative; overflow: hidden;
+}
+.reward-card .trophy { font-size: 5rem; margin-bottom: 1rem; display: block; animation: bounce 1s ease infinite alternate; }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+.reward-card h2 { font-family: var(--font-display); color: var(--seat-blue); font-size: 2rem; margin-bottom: 0.8rem; }
+.reward-message {
+  font-size: 1.05rem; color: var(--text-mid);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f8f4ff;
+  border-radius: var(--border-r-sm);
+  border-left: 4px solid var(--accent-lavender);
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 10px; height: 10px;
+  opacity: 0;
+  animation: confettiFall 3s ease forwards;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 300;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.stats-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.8rem; margin-bottom: 1.5rem;
+}
+.stat-box {
+  background: #f0f7ff;
+  border-radius: var(--border-r-sm);
+  padding: 0.8rem 0.4rem;
+  text-align: center;
+}
+.stat-box .stat-val { font-size: 1.4rem; font-weight: 900; color: var(--seat-blue); display: block; }
+.stat-box .stat-lbl { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ============================================================
+   STREAK + HISTORY PANEL
+   ============================================================ */
+.streak-panel {
+  background: rgba(255,255,255,0.9);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  margin-top: 1rem;
+  max-width: 440px; width: 100%;
+}
+.streak-panel h3 {
+  font-size: 0.85rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-light); margin-bottom: 0.8rem;
+}
+.streak-dots {
+  display: flex; gap: 0.4rem; flex-wrap: wrap;
+}
+.streak-dot {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 2px solid #dde8f5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.streak-dot.filled { background: var(--accent-gold); border-color: var(--accent-gold); color: white; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+  .landing-card, .char-card { padding: 1.5rem 1.2rem; }
+  .cabin-outer { min-height: 45vh; }
+  .timer-big { font-size: 2.5rem; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .roam-controls { bottom: 72px; }
+}
+
+/* ============================================================
+   UTILITY
+   ============================================================ */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-1 { margin-top: 0.8rem; }
+.mt-2 { margin-top: 1.6rem; }
+.mb-1 { margin-bottom: 0.8rem; }
+
+/* Notification toast (bottom center) */
+.toast {
+  position: fixed; bottom: 1.5rem; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #2c3e50;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  z-index: 500;
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+  opacity: 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* Character SVG canvas */
+#char-svg-canvas { width: 100%; height: 100%; }
+
+/* Animate character action */
+.action-wobble { animation: wobble 0.6s ease; }
+@keyframes wobble {
+  0%,100% { transform: rotate(0); }
+  25%      { transform: rotate(-8deg); }
+  75%      { transform: rotate(8deg); }
+}
+
+/* Attendant walk animation overlay */
+.fa-walk-anim {
+  position: absolute;
+  bottom: 62px;
+  font-size: 2rem;
+  z-index: 25;
+  pointer-events: none;
+  animation: faWalkAisle 6s linear forwards;
+}
+@keyframes faWalkAisle {
+  from { left: -60px; }
+  to   { left: calc(100% + 60px); }
+}
+</style>
+</head>
+<body>
+
+<!-- Dark mode toggle -->
+<button class="dark-toggle" id="dark-toggle" title="Toggle dark mode">🌙</button>
+
+<!-- Cloud layer -->
+<div class="cloud-layer" id="cloud-layer"></div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<!-- Announcement bar (top) -->
+<div class="announcement-bar" id="announcement-bar">✈️ Preparing for departure...</div>
+
+<!-- Fact toast (bottom right) -->
+<div class="fact-toast" id="fact-toast">
+  <span class="fact-label">✨ Did you know?</span>
+  <span id="fact-text">...</span>
+</div>
+
+<!-- Pause overlay -->
+<div class="pause-overlay" id="pause-overlay">
+  <div class="pause-modal">
+    <h3>✈️ Mid-flight break?</h3>
+    <p style="color:var(--text-mid);margin-bottom:0.8rem;font-size:0.95rem;">Your character is taking a break. What are you up to?</p>
+    <!-- Character action preview -->
+    <div class="pause-char-display">
+      <svg id="pause-char-svg" viewBox="0 0 140 180" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="pause-options">
+      <button class="pause-opt" onclick="setPauseAction('eating')">
+        <span class="pause-icon">🍱</span>
+        <span>Eating / Snacking</span>
+      </button>
+      <button class="pause-opt" onclick="setPauseAction('phone')">
+        <span class="pause-icon">📱</span>
+        <span>Checking phone</span>
+      </button>
+      <button class="pause-opt" onclick="setPauseAction('rest')">
+        <span class="pause-icon">😴</span>
+        <span>Resting</span>
+      </button>
+      <button class="pause-opt" onclick="setPauseAction('stretch')">
+        <span class="pause-icon">🧘</span>
+        <span>Stretching</span>
+      </button>
+    </div>
+    <button class="btn btn-ghost btn-full btn-sm mt-1" onclick="resumeTimer()">▶ Resume flight</button>
+  </div>
+</div>
+
+<!-- Passenger interaction modal -->
+<div class="pax-modal-overlay" id="pax-modal-overlay">
+  <div class="pax-modal">
+    <div class="pax-modal-header">
+      <span class="pax-modal-emoji" id="pax-modal-emoji">👤</span>
+      <div>
+        <div class="pax-modal-name" id="pax-modal-name">Passenger</div>
+        <div class="pax-modal-doing" id="pax-modal-doing">seated</div>
+      </div>
+    </div>
+    <div class="pax-chat-lines" id="pax-chat-lines"></div>
+    <div class="pax-reply-options" id="pax-reply-options"></div>
+    <button class="btn btn-ghost btn-full btn-sm mt-1" onclick="closePaxModal()">✖ Close</button>
+  </div>
+</div>
+
+<!-- Flight Attendant service modal -->
+<div class="fa-modal-overlay" id="fa-modal-overlay">
+  <div class="fa-modal">
+    <span class="fa-emoji" id="fa-emoji">👩‍✈️</span>
+    <h3 id="fa-title">Flight Service</h3>
+    <p id="fa-message">Would you like something?</p>
+    <div class="fa-btns">
+      <button class="btn btn-success" id="fa-accept-btn" onclick="acceptFAOffer()">✓ Yes please!</button>
+      <button class="btn btn-ghost" onclick="rejectFAOffer()">✗ No thanks</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     SCREEN 1: LANDING
+     ===================================================== -->
+<div id="screen-landing" class="screen">
+  <div class="landing-card">
+    <span class="big-plane-emoji">✈️</span>
+    <h1>Flight Study Challenge</h1>
+    <p class="tagline">Spin a destination. Study for the flight duration. Land smarter! 🌍</p>
+
+    <div id="streak-display" class="streak-badge" style="display:none">
+      🔥 <span id="streak-num">0</span> day streak!
+    </div>
+
+    <div class="form-group">
+      <label>📍 Your departure country</label>
+      <select id="home-country">
+        <option value="">— Select your country —</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>🎓 Study subject (optional)</label>
+      <select id="study-subject">
+        <option value="General Study">General Study</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="Science">Science</option>
+        <option value="History">History</option>
+        <option value="Languages">Languages</option>
+        <option value="Programming">Programming</option>
+        <option value="Literature">Literature</option>
+        <option value="Art &amp; Design">Art &amp; Design</option>
+        <option value="Music">Music</option>
+        <option value="Business">Business</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary btn-full btn-lg" onclick="goToWheel()">
+      🎯 Spin for destination!
+    </button>
+
+    <div style="margin-top:1rem; display:flex; gap:0.7rem; justify-content:center;">
+      <button class="btn btn-ghost btn-sm" onclick="showHistory()">📜 History</button>
+      <button class="btn btn-ghost btn-sm" onclick="showStreakInfo()">🔥 Streaks</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     SCREEN 2: WHEEL SPIN
+     ===================================================== -->
+<div id="screen-wheel" class="screen">
+  <div class="wheel-header">
+    <h2>🎰 Spin the Globe!</h2>
+    <div class="route-chip" id="wheel-from-label">From: —</div>
+  </div>
+
+  <div class="wheel-wrap">
+    <div class="wheel-pointer"></div>
+    <canvas id="spin-wheel" width="320" height="320"></canvas>
+  </div>
+
+  <div style="text-align:center; margin-top:1rem;">
+    <button class="btn btn-gold btn-lg" id="spin-btn" onclick="spinWheel()">🎲 SPIN!</button>
+    <br><br>
+    <button class="btn btn-ghost btn-sm" onclick="goBack('screen-landing')">← Back</button>
+  </div>
+
+  <div class="result-panel hidden" id="spin-result">
+    <span class="dest-flag" id="result-flag">🌍</span>
+    <div class="dest-name" id="result-dest">—</div>
+    <div class="flight-info">
+      <span id="result-from">—</span>
+      <span>✈️</span>
+      <span id="result-to">—</span>
+    </div>
+    <div class="flight-duration">
+      <span id="result-hours">0</span><span> hrs</span>
+      <span id="result-mins" style="font-size:1.2rem"> 0</span><span style="font-size:1rem"> min</span>
+    </div>
+    <p style="color:var(--text-mid);font-size:0.9rem;margin-bottom:1rem">
+      That's your study challenge! 📚
+    </p>
+    <button class="btn btn-success btn-full" onclick="goToCharacter()">
+      🧑‍✈️ Customize character →
+    </button>
+  </div>
+</div>
+
+<!-- =====================================================
+     SCREEN 3: CHARACTER
+     ===================================================== -->
+<div id="screen-character" class="screen">
+  <div class="char-card">
+    <h2>Your Travel Buddy ✈️</h2>
+
+    <div id="char-display">
+      <svg id="char-svg-canvas" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+
+    <div class="option-section">
+      <h3>👤 Character</h3>
+      <div class="option-grid" id="char-picker">
+        <button class="opt-btn active" data-char="A" onclick="selectChar('A',this)">😊 Alex</button>
+        <button class="opt-btn" data-char="B" onclick="selectChar('B',this)">😄 Blake</button>
+        <button class="opt-btn" data-char="C" onclick="selectChar('C',this)">🙂 Casey</button>
+        <button class="opt-btn" data-char="D" onclick="selectChar('D',this)">😎 Drew</button>
+      </div>
+    </div>
+
+    <div class="option-section">
+      <h3>👕 Outfit Style</h3>
+      <div class="option-grid" id="outfit-picker">
+        <button class="opt-btn active" data-outfit="casual" onclick="selectOutfit('casual',this)">👕 Casual</button>
+        <button class="opt-btn" data-outfit="formal" onclick="selectOutfit('formal',this)">👔 Formal</button>
+        <button class="opt-btn" data-outfit="sporty" onclick="selectOutfit('sporty',this)">🏃 Sporty</button>
+        <button class="opt-btn" data-outfit="cozy" onclick="selectOutfit('cozy',this)">🧥 Cozy</button>
+        <button class="opt-btn" data-outfit="hoodie" onclick="selectOutfit('hoodie',this)">🦘 Hoodie</button>
+        <button class="opt-btn" data-outfit="summer" onclick="selectOutfit('summer',this)">🌞 Summer</button>
+      </div>
+    </div>
+
+    <div class="option-section">
+      <h3>🎨 Outfit Color</h3>
+      <div class="option-grid" id="outfit-color-picker">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+
+    <div class="option-section">
+      <h3>🎒 Accessories <span style="font-size:0.75rem;font-weight:600;color:var(--text-light)">(pick multiple!)</span></h3>
+      <div class="option-grid" id="acc-picker">
+        <button class="opt-btn active" data-acc="headphones" onclick="toggleAcc('headphones',this)">🎧 Headphones</button>
+        <button class="opt-btn" data-acc="glasses" onclick="toggleAcc('glasses',this)">👓 Glasses</button>
+        <button class="opt-btn" data-acc="cap" onclick="toggleAcc('cap',this)">🧢 Cap</button>
+        <button class="opt-btn" data-acc="scarf" onclick="toggleAcc('scarf',this)">🧣 Scarf</button>
+        <button class="opt-btn" data-acc="backpack" onclick="toggleAcc('backpack',this)">🎒 Backpack</button>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full btn-lg mt-1" onclick="goToStudy()">
+      🛫 Board the plane!
+    </button>
+    <button class="btn btn-ghost btn-full btn-sm mt-1" onclick="goBack('screen-wheel')">← Back</button>
+  </div>
+</div>
+
+<!-- =====================================================
+     SCREEN 4: STUDY / CABIN
+     ===================================================== -->
+<div id="screen-study" class="screen">
+  <!-- REALISTIC AIRPLANE CABIN -->
+  <div class="cabin-outer" id="cabin-area">
+    <div class="cabin-viewport">
+      <div class="cabin-interior" id="cabin-interior">
+        <!-- Ceiling arch -->
+        <div class="cabin-ceiling-arch"></div>
+        <!-- Ceiling light strip -->
+        <div class="ceiling-light-strip"></div>
+        <!-- Overhead bin panels -->
+        <div class="bin-panel-row" id="bin-panel-row"></div>
+        <!-- Windows (both sides) -->
+        <div class="window-row-3d" id="window-row-3d"></div>
+        <!-- Seat rows -->
+        <div class="seat-rows-container" id="seat-rows-container"></div>
+        <!-- Aisle floor -->
+        <div class="aisle-floor">
+          <div class="floor-left"></div>
+          <div class="aisle-center"></div>
+          <div class="floor-right"></div>
+        </div>
+      </div>
+
+      <!-- Player avatar fixed in the viewport center-bottom -->
+      <div class="player-avatar" id="player-avatar">
+        <!-- rendered by JS -->
+      </div>
+
+      <!-- Roaming controls -->
+      <div class="roam-controls" id="roam-controls">
+        <button class="roam-btn" id="btn-left" title="Move left">←</button>
+        <button class="roam-btn" id="btn-right" title="Move right">→</button>
+      </div>
+
+      <!-- Dialogue bubble -->
+      <div class="dialogue-bubble" id="dialogue-bubble"></div>
+    </div>
+  </div>
+
+  <!-- Flight status panel -->
+  <div class="status-panel">
+    <div class="route-display">
+      <span id="panel-from">—</span>
+      <span class="plane-icon">✈️</span>
+      <span id="panel-to">—</span>
+      <span style="font-size:0.85rem;color:var(--text-light);margin-left:0.3rem" id="panel-subject"></span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%">
+        <span class="progress-plane">✈</span>
+      </div>
+    </div>
+    <div class="progress-labels">
+      <span id="prog-depart">Departure</span>
+      <span id="prog-pct">0%</span>
+      <span id="prog-arrive">Arrival</span>
+    </div>
+
+    <div class="timer-big" id="timer-display">00:00:00</div>
+    <div class="timer-label" id="timer-label">Time remaining</div>
+
+    <div class="timer-controls">
+      <button class="btn btn-success btn-lg" id="btn-start" onclick="startTimer()">▶ Start</button>
+      <button class="btn btn-danger btn-lg hidden" id="btn-pause" onclick="pauseTimer()">⏸ Pause</button>
+      <button class="btn btn-primary btn-lg hidden" id="btn-resume" onclick="resumeTimer()">▶ Resume</button>
+      <button class="btn btn-ghost btn-sm" onclick="saveProgress()">💾 Save</button>
+    </div>
+
+    <div style="text-align:center;margin-top:0.5rem">
+      <button class="btn btn-ghost btn-sm" onclick="confirmAbandon()">🚪 Exit flight</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     SCREEN 5: REWARD
+     ===================================================== -->
+<div id="screen-reward" class="screen">
+  <div class="reward-card">
+    <span class="trophy" id="reward-trophy">🏆</span>
+    <h2 id="reward-title">Flight Complete!</h2>
+    <p style="color:var(--text-mid);margin-bottom:1rem" id="reward-route"></p>
+    <div class="reward-message" id="reward-message"></div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-val" id="rstat-hours">0h</span>
+        <span class="stat-lbl">Studied</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="rstat-streak">0</span>
+        <span class="stat-lbl">Day Streak</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="rstat-flights">0</span>
+        <span class="stat-lbl">Flights</span>
+      </div>
+    </div>
+
+    <button class="btn btn-gold btn-full btn-lg mb-1" onclick="newFlight()">
+      ✈️ New Flight Challenge!
+    </button>
+    <button class="btn btn-ghost btn-full btn-sm" onclick="goHome()">🏠 Home</button>
+  </div>
+
+  <div class="streak-panel" id="streak-panel">
+    <h3>🔥 7-Day Streak</h3>
+    <div class="streak-dots" id="streak-dots"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   FLIGHT STUDY CHALLENGE — Enhanced JavaScript v2.0
+   ============================================================ */
+
+// ---------- DATA: Countries ----------
+const COUNTRIES = [
+  { name:"Afghanistan",    code:"AF", flag:"🇦🇫", lat:33.9,  lng:67.7  },
+  { name:"Argentina",      code:"AR", flag:"🇦🇷", lat:-34.6, lng:-58.4 },
+  { name:"Australia",      code:"AU", flag:"🇦🇺", lat:-25.3, lng:133.8 },
+  { name:"Bangladesh",     code:"BD", flag:"🇧🇩", lat:23.7,  lng:90.4  },
+  { name:"Brazil",         code:"BR", flag:"🇧🇷", lat:-14.2, lng:-51.9 },
+  { name:"Canada",         code:"CA", flag:"🇨🇦", lat:56.1,  lng:-106.3},
+  { name:"Chile",          code:"CL", flag:"🇨🇱", lat:-35.7, lng:-71.5 },
+  { name:"China",          code:"CN", flag:"🇨🇳", lat:35.9,  lng:104.2 },
+  { name:"Colombia",       code:"CO", flag:"🇨🇴", lat:4.6,   lng:-74.1 },
+  { name:"DR Congo",       code:"CD", flag:"🇨🇩", lat:-4.0,  lng:21.8  },
+  { name:"Egypt",          code:"EG", flag:"🇪🇬", lat:26.8,  lng:30.8  },
+  { name:"Ethiopia",       code:"ET", flag:"🇪🇹", lat:9.1,   lng:40.5  },
+  { name:"France",         code:"FR", flag:"🇫🇷", lat:46.2,  lng:2.2   },
+  { name:"Germany",        code:"DE", flag:"🇩🇪", lat:51.2,  lng:10.5  },
+  { name:"Ghana",          code:"GH", flag:"🇬🇭", lat:7.9,   lng:-1.0  },
+  { name:"India",          code:"IN", flag:"🇮🇳", lat:20.6,  lng:78.9  },
+  { name:"Indonesia",      code:"ID", flag:"🇮🇩", lat:-0.8,  lng:113.9 },
+  { name:"Iran",           code:"IR", flag:"🇮🇷", lat:32.4,  lng:53.7  },
+  { name:"Iraq",           code:"IQ", flag:"🇮🇶", lat:33.2,  lng:43.7  },
+  { name:"Italy",          code:"IT", flag:"🇮🇹", lat:41.9,  lng:12.6  },
+  { name:"Japan",          code:"JP", flag:"🇯🇵", lat:36.2,  lng:138.3 },
+  { name:"Kenya",          code:"KE", flag:"🇰🇪", lat:-0.0,  lng:37.9  },
+  { name:"Malaysia",       code:"MY", flag:"🇲🇾", lat:4.2,   lng:108.0 },
+  { name:"Mexico",         code:"MX", flag:"🇲🇽", lat:23.6,  lng:-102.6},
+  { name:"Morocco",        code:"MA", flag:"🇲🇦", lat:31.8,  lng:-7.1  },
+  { name:"Netherlands",    code:"NL", flag:"🇳🇱", lat:52.1,  lng:5.3   },
+  { name:"New Zealand",    code:"NZ", flag:"🇳🇿", lat:-40.9, lng:174.9 },
+  { name:"Nigeria",        code:"NG", flag:"🇳🇬", lat:9.1,   lng:8.7   },
+  { name:"Norway",         code:"NO", flag:"🇳🇴", lat:60.5,  lng:8.5   },
+  { name:"Pakistan",       code:"PK", flag:"🇵🇰", lat:30.4,  lng:69.3  },
+  { name:"Philippines",    code:"PH", flag:"🇵🇭", lat:12.9,  lng:121.8 },
+  { name:"Poland",         code:"PL", flag:"🇵🇱", lat:51.9,  lng:19.1  },
+  { name:"Portugal",       code:"PT", flag:"🇵🇹", lat:39.4,  lng:-8.2  },
+  { name:"Romania",        code:"RO", flag:"🇷🇴", lat:45.9,  lng:24.9  },
+  { name:"Russia",         code:"RU", flag:"🇷🇺", lat:61.5,  lng:105.3 },
+  { name:"Saudi Arabia",   code:"SA", flag:"🇸🇦", lat:23.9,  lng:45.1  },
+  { name:"South Africa",   code:"ZA", flag:"🇿🇦", lat:-30.6, lng:22.9  },
+  { name:"South Korea",    code:"KR", flag:"🇰🇷", lat:35.9,  lng:127.8 },
+  { name:"Spain",          code:"ES", flag:"🇪🇸", lat:40.5,  lng:-3.7  },
+  { name:"Sri Lanka",      code:"LK", flag:"🇱🇰", lat:7.9,   lng:80.8  },
+  { name:"Sweden",         code:"SE", flag:"🇸🇪", lat:60.1,  lng:18.6  },
+  { name:"Switzerland",    code:"CH", flag:"🇨🇭", lat:46.8,  lng:8.2   },
+  { name:"Taiwan",         code:"TW", flag:"🇹🇼", lat:23.7,  lng:121.0 },
+  { name:"Tanzania",       code:"TZ", flag:"🇹🇿", lat:-6.4,  lng:34.9  },
+  { name:"Thailand",       code:"TH", flag:"🇹🇭", lat:15.9,  lng:100.9 },
+  { name:"Turkey",         code:"TR", flag:"🇹🇷", lat:38.9,  lng:35.2  },
+  { name:"Uganda",         code:"UG", flag:"🇺🇬", lat:1.4,   lng:32.3  },
+  { name:"Ukraine",        code:"UA", flag:"🇺🇦", lat:48.4,  lng:31.2  },
+  { name:"United Kingdom", code:"GB", flag:"🇬🇧", lat:55.4,  lng:-3.4  },
+  { name:"United States",  code:"US", flag:"🇺🇸", lat:37.1,  lng:-95.7 },
+  { name:"Venezuela",      code:"VE", flag:"🇻🇪", lat:6.4,   lng:-66.6 },
+  { name:"Vietnam",        code:"VN", flag:"🇻🇳", lat:14.1,  lng:108.3 },
+  { name:"Zimbabwe",       code:"ZW", flag:"🇿🇼", lat:-19.0, lng:29.2  }
+];
+
+// ---------- Wheel colors ----------
+const WHEEL_COLORS = [
+  '#FF6B6B','#FF9A3C','#FFD93D','#6BCB77','#4D96FF',
+  '#C77DFF','#FF4D4D','#52B788','#F4A261','#E76F51',
+  '#48CAE4','#ADE8F4','#90BE6D','#F9C74F','#F8961E'
+];
+
+// ---------- Rewards ----------
+const REWARDS = {
+  jokes: [
+    "Why did the student eat his homework? Because the teacher said it was a piece of cake! 🎂",
+    "I told my teacher I wanted to study abroad. She said: 'Study at home first!' 😂",
+    "Why is a math book always stressed? Because it has too many problems! 📚",
+    "What do you call a fish without eyes? A fsh. Also, you've been studying too hard! 🐟",
+    "Why did the calendar look stressed? Because its days were numbered! 📅",
+    "I'm reading a book about anti-gravity. It's impossible to put down! 🚀",
+    "What did the ocean say to the study guide? Nothing, it just waved! 🌊",
+  ],
+  motivational: [
+    "You just completed a full flight of focus. That's not just discipline — that's a superpower! ⚡",
+    "Every expert was once a beginner. Today you flew a little closer to mastery! 🌟",
+    "The brain you exercised today is stronger than the one you woke up with. Science! 🧠",
+    "You didn't just study — you landed in a new version of yourself. Welcome to the destination! 🛬",
+    "Champions aren't born in the gym; they're built in moments like this one. You showed up. 🏆",
+    "One focused session beats ten distracted hours. You chose quality. That's wisdom! ✨",
+    "The person you're becoming is built one session at a time. Today counts! 🌱",
+  ],
+  celebration: [
+    "🎉🎊🥳🎈🎆 LEGENDARY LANDING! YOU CRUSHED IT! 🎆🎈🥳🎊🎉",
+    "🌟⭐✨💫🌟 STELLAR STUDY SESSION! STAR STUDENT DETECTED! 🌟💫✨⭐🌟",
+    "🏆🥇🎖️🏅🏆 GOLD MEDAL SCHOLAR! THE UNIVERSE APPLAUDS! 🏆🏅🎖️🥇🏆",
+    "🚀🌙💥🔥⚡ ROCKET-FUELED BRAIN BLAST! YOU'RE ON FIRE! ⚡🔥💥🌙🚀",
+    "✈️🗺️🌍🎓📚 WORLD EXPLORER OF KNOWLEDGE! NEXT STOP: GENIUS! 📚🎓🌍🗺️✈️",
+  ]
+};
+
+// ---------- Passenger dialogues ----------
+const PASSENGER_DIALOGUES = [
+  "Can you pass the peanuts? 🥜",
+  "Is this seat taken? 😅",
+  "Great view, huh? ☁️",
+  "I love this airline!",
+  "Did you study much? 📖",
+  "Almost there! 🎉",
+  "My laptop died 😭",
+  "Turbulence ahead! 😬",
+  "Best flight ever! ✈️",
+  "Want some gum? 🍬",
+  "Where are you headed? 🌍",
+  "Long flight, huh? 😴",
+  "This is my 50th flight this year!",
+  "I always get the window seat! 😄",
+  "The food here is surprisingly good!",
+];
+
+// ---------- Passenger reply options ----------
+const PLAYER_REPLIES = [
+  ["Haha, sure!", "Tell me more 😄", "That's so relatable!"],
+  ["I know right!", "Totally agree!", "Haha same!"],
+  ["Let's hope not!", "I'm ready for landing!", "Almost there!"],
+];
+
+// ---------- Destination facts ----------
+const DESTINATION_FACTS = {
+  JP: ["Japan has more vending machines per capita than any other country — about 1 for every 23 people! 🏧","The Japanese bullet train (Shinkansen) has an average delay of less than 1 minute over an entire year! ","Cherry blossom season (sakura) lasts only about 2 weeks each year but draws millions of visitors! 🌸"],
+  FR: ["The Eiffel Tower grows about 15cm taller in summer due to thermal expansion of the iron! 🗼","France is the most visited country in the world with over 90 million tourists a year!","The baguette is so culturally important in France that there are laws regulating how it must be made! 🥖"],
+  IN: ["India is home to the world's largest film industry — Bollywood produces over 1,800 films a year! 🎬","The game of chess was invented in India around the 6th century AD! ♟️","India has the largest number of vegetarians in the world — about 30% of the population! 🥗"],
+  BR: ["Brazil is the only country in South America where Portuguese is the official language! 🇧🇷","The Amazon rainforest in Brazil produces 20% of the world's oxygen — it's the 'lungs of the Earth'! 🌳","Brazil has won the FIFA World Cup more times than any other country — 5 times! ⚽"],
+  AU: ["Australia is the only continent that is also a country! 🦘","The Great Barrier Reef is the largest living structure on Earth, visible from space! 🌊","Kangaroos outnumber humans in Australia — there are roughly 2 kangaroos per person! 🦘"],
+  CN: ["China has the world's largest high-speed rail network, with over 40,000 km of track! 🚄","The Great Wall of China is not actually visible from space with the naked eye — that's a myth! 🏯","China invented paper, printing, the compass, and gunpowder — the Four Great Inventions! 📜"],
+  US: ["The US has the world's oldest written national constitution still in use, dating from 1787! 📜","There are more public libraries in the US than McDonald's restaurants! 📚","Alaska was purchased from Russia for only $7.2 million in 1867 — about 2 cents per acre! 🗺️"],
+  GB: ["The UK invented the World Wide Web — Tim Berners-Lee created it in 1989! 💻","Big Ben is actually the name of the bell, not the clock tower — the tower is called Elizabeth Tower! 🕐","The UK has the most CCTV cameras per capita of any country in the world! 📹"],
+  DE: ["Germany has over 1,500 different types of beer and more than 1,300 breweries! 🍺","The German autobahn has no general speed limit on about 30% of its total length! 🚗","Germany invented the printing press, the car, aspirin, and the MP3 format! "],
+  IT: ["Italy has more UNESCO World Heritage Sites than any other country in the world — 58! 🏛️","Pizza was invented in Naples, Italy, in the 18th century! 🍕","Italy is shaped like a boot, and Italians love joking that Sicily is the football being kicked! 🥾"],
+  EG: ["The ancient Egyptians invented toothpaste — made from crushed bones, ashes and eggshells! 🦷","Egypt's pyramids are so old that Cleopatra lived closer in time to us than to when they were built! 🔺","Egypt has over 130 pyramids discovered so far! 🏛️"],
+  TR: ["Turkey introduced tulips to Europe — Holland's famous flowers actually originated from Ottoman Turkey! 🌷","Istanbul is the only city in the world that sits on two continents: Europe and Asia! 🌉","Turkey is one of the world's largest producers of hazelnuts — supplying about 70% of the world's supply! 🌰"],
+  DEFAULT: [
+    "The world's longest commercial flight is Singapore Airlines' New York to Singapore — 19 hours! ✈️",
+    "Commercial planes fly at about 35,000 feet — higher than Mt. Everest! 🏔️",
+    "Lightning strikes Earth about 100 times per second — but planes are struck on average once a year and it's usually harmless! ⚡",
+    "A Boeing 747 uses about 5 gallons (19 liters) of fuel per mile — but has 400+ passengers! ⛽",
+    "The world's busiest airport is Hartsfield-Jackson in Atlanta, handling 100+ million passengers a year! 🛫",
+    "Airplane windows are round to distribute air pressure evenly — square corners caused deadly crashes in the 1950s! 🪟",
+    "About 9,000 commercial planes are in the sky at any given moment over the US alone! 🌐",
+  ]
+};
+
+// ---------- Flight path checkpoints (countries along routes) ----------
+const ROUTE_COUNTRIES = [
+  {name:"Turkey", flag:"🇹🇷"}, {name:"Greece", flag:"🇬🇷"}, {name:"Italy", flag:"🇮🇹"},
+  {name:"France", flag:"🇫🇷"}, {name:"Germany", flag:"🇩🇪"}, {name:"Poland", flag:"🇵🇱"},
+  {name:"Iran", flag:"🇮🇷"}, {name:"Afghanistan", flag:"🇦🇫"}, {name:"Pakistan", flag:"🇵🇰"},
+  {name:"Kazakhstan", flag:"🇰🇿"}, {name:"Russia", flag:"🇷🇺"}, {name:"Mongolia", flag:"🇲🇳"},
+  {name:"Greenland", flag:"🇬🇱"}, {name:"Iceland", flag:"🇮🇸"}, {name:"Canada", flag:"🇨🇦"},
+  {name:"Algeria", flag:"🇩🇿"}, {name:"Libya", flag:"🇱🇾"}, {name:"Sudan", flag:"🇸🇩"},
+  {name:"Saudi Arabia", flag:"🇸🇦"}, {name:"India", flag:"🇮🇳"}, {name:"Myanmar", flag:"🇲🇲"},
+  {name:"Vietnam", flag:"🇻🇳"}, {name:"Philippines", flag:"🇵🇭"}, {name:"Malaysia", flag:"🇲🇾"},
+];
+
+// ---------- Character configs ----------
+const CHAR_CONFIGS = {
+  A: { skinTone: '#FFCBA4', hairColor: '#3d2314', hairStyle: 'short' },
+  B: { skinTone: '#8D5524', hairColor: '#1a0a00', hairStyle: 'curly' },
+  C: { skinTone: '#FFE0BD', hairColor: '#8B4513', hairStyle: 'long' },
+  D: { skinTone: '#C68642', hairColor: '#2c2c2c', hairStyle: 'bald' }
+};
+
+// Extended outfit colors
+const OUTFIT_BASE_COLORS = {
+  casual: '#3a7bd5', formal: '#2c3e50', sporty: '#e74c3c',
+  cozy: '#9b59b6', hoodie: '#2ecc71', summer: '#f39c12'
+};
+
+// Color palette for outfit customization
+const OUTFIT_COLOR_PALETTE = [
+  { hex: '#3a7bd5', name: 'Blue' },
+  { hex: '#2c3e50', name: 'Navy' },
+  { hex: '#e74c3c', name: 'Red' },
+  { hex: '#9b59b6', name: 'Purple' },
+  { hex: '#2ecc71', name: 'Green' },
+  { hex: '#f39c12', name: 'Orange' },
+  { hex: '#1abc9c', name: 'Teal' },
+  { hex: '#e91e63', name: 'Pink' },
+  { hex: '#607d8b', name: 'Grey' },
+  { hex: '#795548', name: 'Brown' },
+  { hex: '#ff5722', name: 'Coral' },
+  { hex: '#00bcd4', name: 'Cyan' },
+];
+
+// ---------- Passengers (NPCs) ----------
+const PASSENGERS = [
+  { emoji:'👩‍💼', name:'Sara',  doing:'Working on laptop', replies:["Let me finish this report...", "Busy day!", "Almost done!"] },
+  { emoji:'👴',   name:'Bob',   doing:'Napping', replies:["Zzzz... 😴", "Wha...? Oh hi!", "Just resting my eyes..."] },
+  { emoji:'👩',   name:'Mia',   doing:'Reading a novel', replies:["Just got to the good part!", "This book is incredible!", "Shhh, reading! 📖"] },
+  { isPlayer: true },
+  { emoji:'👦',   name:'Tim',   doing:'Gaming', replies:["One more level...", "COME ON!", "Yes! Got it! 🎮"] },
+  { emoji:'👩‍🦳', name:'Grace', doing:'Knitting', replies:["Making a scarf for my grandson!", "Click clack... 🧶", "Nearly done with the sleeve!"] },
+  { emoji:'👨‍💻', name:'Dev',   doing:'Coding', replies:["Just debugging this function...", "git push and we're done!", "Why won't this compile?! 😤"] },
+  { emoji:'👶',   name:'Lily',  doing:'Playing with toys', replies:["Wheee! ✈️", "Are we there yet?", "I want juice! 🧃"] },
+  { emoji:'👨‍🍳', name:'Chef',  doing:'Reading a menu', replies:["The food here is acceptable...", "Nothing beats my cooking!", "Hmm, interesting spices!"] },
+];
+
+// ---------- Flight attendant offers ----------
+const FA_OFFERS = [
+  { emoji:'🥤', title:'Refreshments!', message:'Excuse me! Can I offer you some water or juice? Staying hydrated is important on long flights!', accept:'Taking a water break! 💧', type:'water' },
+  { emoji:'🍪', title:'Snack Service!', message:'Hello there! Would you like a snack? We have cookies, nuts, and crackers today!', accept:'Enjoying a snack break! 🍪', type:'snack' },
+  { emoji:'🧘', title:'Stretch Break!', message:'You\'ve been focused for a while! We recommend a short stretch break. Would you like to stretch your legs?', accept:'Taking a stretch! 🧘', type:'stretch' },
+  { emoji:'☕', title:'Beverage Service!', message:'Good news — we\'re serving hot beverages! Tea, coffee, or hot chocolate?', accept:'Coffee break time! ☕', type:'coffee' },
+];
+
+// ---------- App State ----------
+let state = {
+  homeCountry: null,
+  destCountry: null,
+  flightHours: 0,
+  flightMins: 0,
+  totalSeconds: 0,
+  remainingSeconds: 0,
+  timerInterval: null,
+  isPaused: false,
+  isRunning: false,
+  pauseAction: null,
+  studySubject: 'General Study',
+  character: {
+    char: 'A',
+    outfit: 'casual',
+    outfitColor: '#3a7bd5',
+    accessories: ['headphones']  // Multiple accessories!
+  },
+  streakData: JSON.parse(localStorage.getItem('fsc_streak') || '{"count":0,"dates":[]}'),
+  historyData: JSON.parse(localStorage.getItem('fsc_history') || '[]'),
+  totalFlights: parseInt(localStorage.getItem('fsc_flights') || '0'),
+  audioCtx: null,
+  ambientNode: null,
+  wheelAngle: 0,
+  selectedDest: null,
+  // Roaming
+  playerPosition: 0,        // 0..numSections-1 (section index in the cabin)
+  cabinSections: 12,         // total seat sections
+  // Timers
+  lastAnnouncementTime: 0,
+  lastFactTime: 0,
+  announcedCountries: [],
+  faOfferTimeout: null,
+};
+
+// ---------- Init ----------
+document.addEventListener('DOMContentLoaded', () => {
+  populateCountryDropdown();
+  generateClouds();
+  buildOutfitColorPicker();
+  showScreen('screen-landing');
+  loadStreak();
+  renderStreakPanel();
+  initRoamingControls();
+});
+
+function populateCountryDropdown() {
+  const sel = document.getElementById('home-country');
+  COUNTRIES.sort((a,b) => a.name.localeCompare(b.name)).forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.code;
+    opt.textContent = `${c.flag} ${c.name}`;
+    sel.appendChild(opt);
+  });
+}
+
+// ---------- Cloud Generation ----------
+function generateClouds() {
+  const layer = document.getElementById('cloud-layer');
+  for (let i = 0; i < 8; i++) {
+    const cloud = document.createElement('div');
+    cloud.className = 'cloud-puff';
+    const w = 80 + Math.random() * 120;
+    const h = 30 + Math.random() * 25;
+    cloud.style.cssText = `
+      width:${w}px; height:${h}px;
+      top:${Math.random() * 40}%;
+      animation-duration:${20 + Math.random() * 30}s;
+      animation-delay:-${Math.random() * 30}s;
+      opacity:${0.4 + Math.random() * 0.4};
+    `;
+    layer.appendChild(cloud);
+  }
+}
+
+// ---------- Screen Manager ----------
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const screen = document.getElementById(id);
+  screen.classList.add('active');
+  window.scrollTo(0,0);
+}
+function goBack(screenId) { showScreen(screenId); }
+
+// ============================================================
+//  SCREEN 1: Landing
+// ============================================================
+function loadStreak() {
+  const s = state.streakData;
+  const badge = document.getElementById('streak-display');
+  const num   = document.getElementById('streak-num');
+  if (s.count > 0) {
+    badge.style.display = 'inline-flex';
+    num.textContent = s.count;
+  }
+}
+
+function goToWheel() {
+  const sel = document.getElementById('home-country');
+  if (!sel.value) { showToast("Please select your country first! 🌍"); return; }
+  state.homeCountry = COUNTRIES.find(c => c.code === sel.value);
+  state.studySubject = document.getElementById('study-subject').value;
+  document.getElementById('wheel-from-label').textContent = `From: ${state.homeCountry.flag} ${state.homeCountry.name}`;
+  showScreen('screen-wheel');
+  buildWheel();
+}
+
+// ============================================================
+//  SCREEN 2: Wheel
+// ============================================================
+function buildWheel() {
+  const canvas = document.getElementById('spin-wheel');
+  const ctx = canvas.getContext('2d');
+  const available = COUNTRIES.filter(c => c.code !== state.homeCountry.code);
+  const N = available.length;
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const r  = cx - 6;
+  const arc = (2 * Math.PI) / N;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  available.forEach((country, i) => {
+    const startAngle = i * arc - Math.PI / 2;
+    const endAngle   = startAngle + arc;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, startAngle, endAngle);
+    ctx.closePath();
+    ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(startAngle + arc / 2);
+    ctx.textAlign = 'right';
+    ctx.font = `${N < 20 ? 14 : 11}px Nunito`;
+    ctx.fillStyle = 'rgba(0,0,0,0.7)';
+    ctx.fillText(country.flag, r - 10, 4);
+    ctx.restore();
+  });
+  ctx.beginPath();
+  ctx.arc(cx, cy, 28, 0, 2 * Math.PI);
+  ctx.fillStyle = 'white';
+  ctx.fill();
+  ctx.strokeStyle = '#dde8f5';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.font = '20px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('✈️', cx, cy);
+  canvas.dataset.available = JSON.stringify(available.map(c => c.code));
+}
+
+function spinWheel() {
+  const canvas = document.getElementById('spin-wheel');
+  const btn    = document.getElementById('spin-btn');
+  const available = JSON.parse(canvas.dataset.available || '[]');
+  if (!available.length) return;
+  if (canvas.dataset.spinning === 'true') return;
+
+  canvas.dataset.spinning = 'true';
+  btn.disabled = true;
+  document.getElementById('spin-result').classList.add('hidden');
+
+  const N   = available.length;
+  const idx = Math.floor(Math.random() * N);
+  const arc = 360 / N;
+  const spins    = 5 + Math.floor(Math.random() * 5);
+  const targetDeg = spins * 360 + (N - idx) * arc - arc / 2 + state.wheelAngle % 360;
+  const totalRot  = Math.round(targetDeg);
+
+  canvas.style.transition = 'transform 4s cubic-bezier(0.17,0.67,0.12,0.99)';
+  canvas.style.transform  = `rotate(${totalRot}deg)`;
+  state.wheelAngle = totalRot;
+
+  setTimeout(() => {
+    canvas.dataset.spinning = 'false';
+    btn.disabled = false;
+    state.selectedDest = COUNTRIES.find(c => c.code === available[idx]);
+    showWheelResult(state.selectedDest);
+  }, 4200);
+}
+
+function showWheelResult(dest) {
+  const hours = calcFlightHours(state.homeCountry, dest);
+  const h = Math.floor(hours);
+  const m = Math.round((hours - h) * 60);
+  state.flightHours = h;
+  state.flightMins  = m;
+  state.totalSeconds = h * 3600 + m * 60;
+  state.destCountry  = dest;
+
+  document.getElementById('result-flag').textContent = dest.flag;
+  document.getElementById('result-dest').textContent = dest.name;
+  document.getElementById('result-from').textContent = `${state.homeCountry.flag} ${state.homeCountry.name}`;
+  document.getElementById('result-to').textContent   = `${dest.flag} ${dest.name}`;
+  document.getElementById('result-hours').textContent = h;
+  document.getElementById('result-mins').textContent  = m;
+
+  document.getElementById('spin-result').classList.remove('hidden');
+  playSound('ding');
+
+  // Show first destination fact
+  setTimeout(() => showDestinationFact(), 2000);
+}
+
+function calcFlightHours(from, to) {
+  const R = 6371;
+  const lat1 = from.lat * Math.PI / 180;
+  const lat2 = to.lat   * Math.PI / 180;
+  const dLat = (to.lat - from.lat) * Math.PI / 180;
+  const dLng = (to.lng - from.lng) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng/2)**2;
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  const distKm = R * c;
+  const rawHours = distKm / 850 + 1.5;
+  return Math.max(0.5, Math.round(rawHours * 2) / 2);
+}
+
+// ============================================================
+//  SCREEN 3: Character Customization
+// ============================================================
+function goToCharacter() {
+  showScreen('screen-character');
+  renderCharacter();
+}
+
+function selectChar(charId, btn) {
+  state.character.char = charId;
+  document.querySelectorAll('#char-picker .opt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCharacter();
+}
+
+function selectOutfit(outfit, btn) {
+  state.character.outfit = outfit;
+  // Also update default color for this outfit
+  state.character.outfitColor = OUTFIT_BASE_COLORS[outfit] || '#3a7bd5';
+  document.querySelectorAll('#outfit-picker .opt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  // Sync color picker selection
+  document.querySelectorAll('#outfit-color-picker .color-swatch').forEach(s => {
+    s.classList.toggle('active', s.dataset.color === state.character.outfitColor);
+  });
+  renderCharacter();
+}
+
+// Build outfit color swatches
+function buildOutfitColorPicker() {
+  const container = document.getElementById('outfit-color-picker');
+  OUTFIT_COLOR_PALETTE.forEach(c => {
+    const sw = document.createElement('div');
+    sw.className = 'color-swatch' + (c.hex === state.character.outfitColor ? ' active' : '');
+    sw.style.background = c.hex;
+    sw.dataset.color = c.hex;
+    sw.title = c.name;
+    sw.addEventListener('click', () => {
+      state.character.outfitColor = c.hex;
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      renderCharacter();
+    });
+    container.appendChild(sw);
+  });
+}
+
+// Multiple accessories toggle
+function toggleAcc(acc, btn) {
+  const accs = state.character.accessories;
+  if (acc === 'none') {
+    state.character.accessories = [];
+    document.querySelectorAll('#acc-picker .opt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  } else {
+    const idx = accs.indexOf(acc);
+    if (idx === -1) {
+      accs.push(acc);
+      btn.classList.add('active');
+    } else {
+      accs.splice(idx, 1);
+      btn.classList.remove('active');
+    }
+    // Remove 'none' active if any accessory selected
+    document.querySelectorAll('#acc-picker .opt-btn[data-acc="none"]').forEach(b => b.classList.remove('active'));
+  }
+  renderCharacter();
+}
+
+// ---------- Full character render (large preview) ----------
+function renderCharacter(svgId = 'char-svg-canvas', action = 'study') {
+  const svg  = document.getElementById(svgId);
+  if (!svg) return;
+  const cfg  = CHAR_CONFIGS[state.character.char];
+  const outfit = state.character.outfitColor || OUTFIT_BASE_COLORS[state.character.outfit] || '#3a7bd5';
+  const accs   = state.character.accessories || [];
+  const skin   = cfg.skinTone;
+  const hair   = cfg.hairColor;
+
+  // Hair
+  let hairSVG = '';
+  if (cfg.hairStyle === 'short') {
+    hairSVG = `<ellipse cx="80" cy="48" rx="22" ry="10" fill="${hair}"/>`;
+  } else if (cfg.hairStyle === 'curly') {
+    hairSVG = `<ellipse cx="80" cy="44" rx="26" ry="14" fill="${hair}"/>
+               <circle cx="60" cy="52" r="8" fill="${hair}"/>
+               <circle cx="100" cy="52" r="8" fill="${hair}"/>`;
+  } else if (cfg.hairStyle === 'long') {
+    hairSVG = `<ellipse cx="80" cy="44" rx="24" ry="12" fill="${hair}"/>
+               <rect x="58" y="54" width="10" height="40" rx="5" fill="${hair}"/>
+               <rect x="92" y="54" width="10" height="40" rx="5" fill="${hair}"/>`;
+  }
+
+  // Multiple accessories
+  let accSVG = '';
+  if (accs.includes('cap')) {
+    accSVG += `<ellipse cx="80" cy="50" rx="24" ry="8" fill="#e74c3c"/>
+               <ellipse cx="80" cy="52" rx="28" ry="5" fill="#c0392b"/>
+               <rect x="60" y="42" width="40" height="12" rx="6" fill="#e74c3c"/>`;
+  }
+  if (accs.includes('glasses')) {
+    accSVG += `<circle cx="70" cy="72" r="10" fill="none" stroke="#8B4513" stroke-width="2.5"/>
+               <circle cx="90" cy="72" r="10" fill="none" stroke="#8B4513" stroke-width="2.5"/>
+               <line x1="80" y1="72" x2="80" y2="72" stroke="#8B4513" stroke-width="2"/>
+               <line x1="60" y1="72" x2="55" y2="74" stroke="#8B4513" stroke-width="2"/>
+               <line x1="100" y1="72" x2="105" y2="74" stroke="#8B4513" stroke-width="2"/>`;
+  }
+  if (accs.includes('headphones')) {
+    accSVG += `<path d="M58 62 Q80 40 102 62" stroke="#2c2c2c" stroke-width="4" fill="none" stroke-linecap="round"/>
+               <rect x="52" y="60" width="12" height="16" rx="4" fill="#2c2c2c"/>
+               <rect x="96" y="60" width="12" height="16" rx="4" fill="#2c2c2c"/>`;
+  }
+  if (accs.includes('scarf')) {
+    accSVG += `<path d="M65 95 Q80 100 95 95 Q100 105 95 110 Q80 115 65 110 Q60 105 65 95Z" fill="#ff6b6b" opacity="0.9"/>
+               <path d="M72 108 Q78 120 75 135" stroke="#ff6b6b" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  }
+  if (accs.includes('backpack')) {
+    accSVG += `<rect x="96" y="100" width="24" height="32" rx="5" fill="#f39c12"/>
+               <rect x="100" y="105" width="16" height="10" rx="3" fill="#e67e22"/>
+               <line x1="104" y1="100" x2="104" y2="96" stroke="#f39c12" stroke-width="3"/>
+               <line x1="116" y1="100" x2="116" y2="96" stroke="#f39c12" stroke-width="3"/>`;
+  }
+
+  // Action-based arm/body poses
+  let armLeft = '', armRight = '', actionProp = '';
+  const seatColor = '#3a7bd5';
+  const seatLight = '#6fa3e8';
+
+  if (action === 'eating') {
+    // Left arm holds tray, right arm brings fork to mouth
+    armLeft = `<rect x="32" y="100" width="18" height="32" rx="9" fill="${outfit}" transform="rotate(-5,41,100)"/>
+               <ellipse cx="36" cy="133" rx="9" ry="7" fill="${skin}"/>
+               <!-- Tray -->
+               <rect x="22" y="126" width="30" height="10" rx="4" fill="#f5f5f5"/>
+               <circle cx="35" cy="127" r="5" fill="#ff9a3c"/>`;
+    armRight = `<rect x="110" y="98" width="18" height="32" rx="9" fill="${outfit}" transform="rotate(-30,119,98)"/>
+                <ellipse cx="124" cy="128" rx="9" ry="7" fill="${skin}"/>
+                <!-- Fork -->
+                <rect x="122" y="110" width="3" height="18" rx="1" fill="#999"/>`;
+    actionProp = `<!-- Eating animation indicator -->`;
+  } else if (action === 'phone') {
+    // Right arm up holding phone near head
+    armLeft = `<rect x="36" y="98" width="18" height="36" rx="9" fill="${outfit}" transform="rotate(-10,45,98)"/>
+               <ellipse cx="40" cy="134" rx="9" ry="7" fill="${skin}"/>`;
+    armRight = `<rect x="106" y="80" width="18" height="36" rx="9" fill="${outfit}" transform="rotate(-50,115,80)"/>
+                <ellipse cx="118" cy="115" rx="9" ry="7" fill="${skin}"/>
+                <!-- Phone -->
+                <rect x="112" y="68" width="14" height="22" rx="3" fill="#333"/>
+                <rect x="114" y="70" width="10" height="16" rx="2" fill="#87ceeb"/>`;
+    actionProp = '';
+  } else if (action === 'rest') {
+    // Both arms relaxed, head slightly tilted
+    armLeft = `<rect x="38" y="102" width="16" height="34" rx="8" fill="${outfit}" transform="rotate(5,46,102)"/>
+               <ellipse cx="44" cy="136" rx="8" ry="6" fill="${skin}"/>`;
+    armRight = `<rect x="106" y="102" width="16" height="34" rx="8" fill="${outfit}" transform="rotate(-5,114,102)"/>
+                <ellipse cx="116" cy="136" rx="8" ry="6" fill="${skin}"/>`;
+    // Closed eyes
+    hairSVG += `<!-- ZZZ -->
+      <text x="96" y="50" font-size="14" fill="#9b59b6" opacity="0.8">💤</text>`;
+    actionProp = '';
+  } else if (action === 'stretch') {
+    // Arms raised up
+    armLeft = `<rect x="28" y="80" width="18" height="40" rx="9" fill="${outfit}" transform="rotate(-50,37,80)"/>
+               <ellipse cx="14" cy="64" rx="9" ry="7" fill="${skin}"/>`;
+    armRight = `<rect x="114" y="80" width="18" height="40" rx="9" fill="${outfit}" transform="rotate(50,123,80)"/>
+                <ellipse cx="145" cy="64" rx="9" ry="7" fill="${skin}"/>`;
+    actionProp = '';
+  } else {
+    // Default study pose
+    armLeft = `<rect x="36" y="98" width="18" height="36" rx="9" fill="${outfit}" transform="rotate(-10,45,98)"/>
+               <ellipse cx="40" cy="134" rx="9" ry="7" fill="${skin}"/>`;
+    armRight = `<rect x="106" y="98" width="18" height="36" rx="9" fill="${outfit}" transform="rotate(10,115,98)"/>
+                <ellipse cx="120" cy="134" rx="9" ry="7" fill="${skin}"/>`;
+    actionProp = `<!-- Book on lap -->
+      <rect x="44" y="136" width="32" height="22" rx="3" fill="#f5f5f5" transform="rotate(-5,60,147)"/>
+      <rect x="44" y="136" width="32" height="22" rx="3" fill="none" stroke="#ddd" stroke-width="1" transform="rotate(-5,60,147)"/>
+      <line x1="48" y1="142" x2="72" y2="140" stroke="#aaa" stroke-width="1" transform="rotate(-5,60,147)"/>
+      <line x1="48" y1="147" x2="72" y2="145" stroke="#aaa" stroke-width="1" transform="rotate(-5,60,147)"/>
+      <line x1="48" y1="152" x2="72" y2="150" stroke="#aaa" stroke-width="1" transform="rotate(-5,60,147)"/>`;
+  }
+
+  // Rest expression
+  const eyeSVG = action === 'rest'
+    ? `<line x1="68" y1="68" x2="76" y2="68" stroke="#555" stroke-width="2" stroke-linecap="round"/>
+       <line x1="84" y1="68" x2="92" y2="68" stroke="#555" stroke-width="2" stroke-linecap="round"/>`
+    : `<ellipse cx="72" cy="68" rx="4" ry="5" fill="white"/>
+       <ellipse cx="88" cy="68" rx="4" ry="5" fill="white"/>
+       <circle cx="73" cy="69" r="2.5" fill="#333"/>
+       <circle cx="89" cy="69" r="2.5" fill="#333"/>
+       <circle cx="74" cy="68" r="1" fill="white"/>
+       <circle cx="90" cy="68" r="1" fill="white"/>`;
+
+  svg.innerHTML = `
+    <!-- Seat -->
+    <rect x="30" y="140" width="100" height="55" rx="8" fill="${seatColor}"/>
+    <rect x="35" y="100" width="90" height="65" rx="8" fill="${seatLight}"/>
+    <rect x="18" y="100" width="18" height="80" rx="5" fill="${seatColor}"/>
+    <rect x="124" y="100" width="18" height="80" rx="5" fill="${seatColor}"/>
+    <!-- Tray table -->
+    <rect x="38" y="138" width="84" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+
+    <!-- Body -->
+    <rect x="55" y="92" width="50" height="60" rx="10" fill="${outfit}"/>
+    <!-- Collar -->
+    <path d="M72 92 L80 102 L88 92" fill="rgba(255,255,255,0.25)"/>
+
+    <!-- Arms (action-specific) -->
+    ${armLeft}
+    ${armRight}
+
+    <!-- Head -->
+    <ellipse cx="80" cy="64" rx="22" ry="24" fill="${skin}"/>
+    ${hairSVG}
+
+    <!-- Face -->
+    ${eyeSVG}
+    <!-- Smile -->
+    <path d="M73 78 Q80 83 87 78" stroke="${skin === '#FFCBA4' ? '#d4956a' : '#8B5E3C'}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Ears -->
+    <ellipse cx="58" cy="66" rx="5" ry="7" fill="${skin}"/>
+    <ellipse cx="102" cy="66" rx="5" ry="7" fill="${skin}"/>
+
+    ${accSVG}
+    ${actionProp}
+  `;
+}
+
+// ============================================================
+//  SCREEN 4: Study / Cabin
+// ============================================================
+function goToStudy() {
+  showScreen('screen-study');
+  state.playerPosition = Math.floor(state.cabinSections / 2); // Start in the middle
+  buildRealisticCabin();
+  state.remainingSeconds = state.totalSeconds;
+  updateTimerDisplay();
+  document.getElementById('panel-from').textContent    = `${state.homeCountry.flag} ${state.homeCountry.name}`;
+  document.getElementById('panel-to').textContent      = `${state.destCountry.flag} ${state.destCountry.name}`;
+  document.getElementById('panel-subject').textContent = `• ${state.studySubject}`;
+  document.getElementById('prog-depart').textContent   = state.homeCountry.name;
+  document.getElementById('prog-arrive').textContent   = state.destCountry.name;
+  startAmbientSound();
+  schedulePassengerDialogue();
+  scheduleFlightAnnouncements();
+  scheduleAttendantOffer();
+  // Show initial destination fact
+  setTimeout(() => showDestinationFact(), 5000);
+}
+
+// ---------- Build realistic cabin ----------
+function buildRealisticCabin() {
+  buildBinPanels();
+  buildWindows3D();
+  buildSeatRows();
+  renderPlayerAvatar();
+  updateCabinOffset();
+}
+
+function buildBinPanels() {
+  const row = document.getElementById('bin-panel-row');
+  row.innerHTML = '';
+  const totalWidth = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cabin-width')) || 2400;
+  const numPanels = Math.ceil(totalWidth / 120) + 2;
+  for (let i = 0; i < numPanels; i++) {
+    const panel = document.createElement('div');
+    panel.className = 'bin-panel';
+    const handle = document.createElement('div');
+    handle.className = 'bin-handle';
+    panel.appendChild(handle);
+    row.appendChild(panel);
+  }
+}
+
+function buildWindows3D() {
+  const row = document.getElementById('window-row-3d');
+  row.innerHTML = '';
+  const numSections = state.cabinSections;
+  const sectionWidth = 200;
+
+  for (let i = 0; i < numSections; i++) {
+    const win = document.createElement('div');
+    win.className = 'airplane-window-3d';
+    // Alternate windows along both sides — offset each by section
+    const xPos = i * sectionWidth + 20;
+    win.style.cssText = `left:${xPos}px; top: 4px;`;
+
+    // Clouds inside window
+    for (let j = 0; j < 3; j++) {
+      const cl = document.createElement('div');
+      cl.className = 'window-cloud-3d';
+      cl.style.cssText = `
+        width:${18+Math.random()*18}px;
+        height:${5+Math.random()*6}px;
+        top:${15+Math.random()*40}%;
+        right:-60px;
+        animation-duration:${7+Math.random()*8}s;
+        animation-delay:-${Math.random()*8}s;
+      `;
+      win.appendChild(cl);
+    }
+    row.appendChild(win);
+  }
+}
+
+function buildSeatRows() {
+  const container = document.getElementById('seat-rows-container');
+  container.innerHTML = '';
+  const numSections = state.cabinSections;
+
+  for (let section = 0; section < numSections; section++) {
+    const rowSection = document.createElement('div');
+    rowSection.className = 'seat-row-section';
+    rowSection.dataset.section = section;
+
+    // Left seat group (2 seats)
+    const leftGroup = document.createElement('div');
+    leftGroup.className = 'seat-group';
+
+    // Right seat group (3 seats)
+    const rightGroup = document.createElement('div');
+    rightGroup.className = 'seat-group';
+
+    // Aisle spacer
+    const aisleSpacer = document.createElement('div');
+    aisleSpacer.className = 'seat-group-aisle';
+
+    // Determine which seat in the plane
+    const seatOffset = section * 5;
+
+    [0,1].forEach(si => {
+      const paxIdx = (seatOffset + si) % PASSENGERS.filter(p => !p.isPlayer).length;
+      const pax = PASSENGERS.filter(p => !p.isPlayer)[paxIdx];
+      leftGroup.appendChild(createSeatUnit(pax, section, si, false));
+    });
+
+    // Player position check
+    if (section === Math.floor(state.cabinSections / 2)) {
+      // Player seat placeholder (player is rendered as avatar separately)
+      const playerPlaceholder = document.createElement('div');
+      playerPlaceholder.className = 'single-seat-wrap';
+      playerPlaceholder.innerHTML = getSeatSVGBlock(true);
+      rightGroup.appendChild(playerPlaceholder);
+    } else {
+      [0,1,2].forEach(si => {
+        const paxIdx = (seatOffset + si + 2) % PASSENGERS.filter(p => !p.isPlayer).length;
+        const pax = PASSENGERS.filter(p => !p.isPlayer)[paxIdx];
+        rightGroup.appendChild(createSeatUnit(pax, section, si + 2, true));
+      });
+    }
+
+    rowSection.appendChild(leftGroup);
+    rowSection.appendChild(aisleSpacer);
+    rowSection.appendChild(rightGroup);
+    container.appendChild(rowSection);
+  }
+}
+
+function createSeatUnit(pax, section, seatIndex, isRight) {
+  const wrap = document.createElement('div');
+  wrap.className = 'single-seat-wrap';
+  wrap.innerHTML = `
+    <div class="pax-bubble-hover">${pax.name}</div>
+    <div style="font-size:22px;line-height:1;text-align:center;margin-bottom:1px">${pax.emoji}</div>
+    ${getSeatSVGBlock(false)}
+  `;
+  wrap.addEventListener('click', () => openPaxModal(pax, section));
+  return wrap;
+}
+
+function getSeatSVGBlock(isPlayer) {
+  const color = isPlayer ? '#e74c3c' : '#3a7bd5';
+  const light  = isPlayer ? '#f08080' : '#6fa3e8';
+  return `<svg width="38" height="48" viewBox="0 0 55 65" style="display:block">
+    <rect x="2" y="32" width="51" height="30" rx="5" fill="${color}"/>
+    <rect x="4" y="4"  width="47" height="33" rx="5" fill="${light}"/>
+    <rect x="0" y="4"  width="8"  height="40" rx="4" fill="${color}"/>
+    <rect x="47" y="4" width="8"  height="40" rx="4" fill="${color}"/>
+  </svg>`;
+}
+
+// ---------- Player avatar in the cabin ----------
+function renderPlayerAvatar() {
+  const avatarEl = document.getElementById('player-avatar');
+  const cfg   = CHAR_CONFIGS[state.character.char];
+  const outfit = state.character.outfitColor || '#3a7bd5';
+  const skin   = cfg.skinTone;
+  const hair   = cfg.hairColor;
+  const accs   = state.character.accessories || [];
+
+  let miniAcc = '';
+  if (accs.includes('headphones')) {
+    miniAcc += `<path d="M17 18 Q28 10 39 18" stroke="#2c2c2c" stroke-width="2.5" fill="none"/>
+                <rect x="13" y="17" width="6" height="8" rx="2.5" fill="#2c2c2c"/>
+                <rect x="36" y="17" width="6" height="8" rx="2.5" fill="#2c2c2c"/>`;
+  }
+  if (accs.includes('glasses')) {
+    miniAcc += `<circle cx="21" cy="24" r="5" fill="none" stroke="#8B4513" stroke-width="1.5"/>
+                <circle cx="33" cy="24" r="5" fill="none" stroke="#8B4513" stroke-width="1.5"/>`;
+  }
+  if (accs.includes('cap')) {
+    miniAcc += `<ellipse cx="28" cy="16" rx="11" ry="4" fill="#e74c3c"/>
+                <ellipse cx="28" cy="17" rx="13" ry="3" fill="#c0392b"/>`;
+  }
+
+  let miniHair = '';
+  if (cfg.hairStyle === 'short') {
+    miniHair = `<ellipse cx="28" cy="14" rx="12" ry="6" fill="${hair}"/>`;
+  } else if (cfg.hairStyle === 'curly') {
+    miniHair = `<ellipse cx="28" cy="12" rx="14" ry="8" fill="${hair}"/>
+                <circle cx="16" cy="17" r="5" fill="${hair}"/>
+                <circle cx="40" cy="17" r="5" fill="${hair}"/>`;
+  } else if (cfg.hairStyle === 'long') {
+    miniHair = `<ellipse cx="28" cy="12" rx="13" ry="7" fill="${hair}"/>
+                <rect x="16" y="18" width="7" height="22" rx="3.5" fill="${hair}"/>
+                <rect x="33" y="18" width="7" height="22" rx="3.5" fill="${hair}"/>`;
+  }
+
+  avatarEl.innerHTML = `
+    <svg width="52" height="80" viewBox="0 0 55 85" xmlns="http://www.w3.org/2000/svg">
+      <!-- Body -->
+      <rect x="14" y="38" width="27" height="28" rx="6" fill="${outfit}"/>
+      <!-- Head -->
+      <ellipse cx="28" cy="22" rx="13" ry="14" fill="${skin}"/>
+      ${miniHair}
+      ${miniAcc}
+      <!-- Face -->
+      <circle cx="23" cy="23" r="2" fill="#333"/>
+      <circle cx="33" cy="23" r="2" fill="#333"/>
+      <path d="M23 30 Q28 33 33 30" stroke="#d4956a" stroke-width="1.5" fill="none"/>
+      <!-- Ears -->
+      <ellipse cx="15" cy="22" rx="3" ry="4" fill="${skin}"/>
+      <ellipse cx="41" cy="22" rx="3" ry="4" fill="${skin}"/>
+      <!-- Legs -->
+      <rect x="17" y="62" width="9" height="18" rx="4" fill="${outfit}"/>
+      <rect x="29" y="62" width="9" height="18" rx="4" fill="${outfit}"/>
+      <!-- Shoes -->
+      <ellipse cx="21" cy="80" rx="7" ry="4" fill="#555"/>
+      <ellipse cx="33" cy="80" rx="7" ry="4" fill="#555"/>
+      <!-- Arms -->
+      <rect x="5" y="40" width="9" height="20" rx="4.5" fill="${outfit}" transform="rotate(15,9,40)"/>
+      <rect x="41" y="40" width="9" height="20" rx="4.5" fill="${outfit}" transform="rotate(-15,46,40)"/>
+    </svg>
+  `;
+}
+
+// ---------- Cabin offset (roaming camera) ----------
+function updateCabinOffset() {
+  const interior = document.getElementById('cabin-interior');
+  const viewport = document.querySelector('.cabin-viewport');
+  if (!interior || !viewport) return;
+  const sectionWidth = 200;
+  const viewportW = viewport.clientWidth || window.innerWidth;
+  const targetX = state.playerPosition * sectionWidth - viewportW / 2 + sectionWidth / 2;
+  const cabinW = state.cabinSections * sectionWidth;
+  const clampedX = Math.max(0, Math.min(targetX, cabinW - viewportW));
+  interior.style.transform = `translateX(${-clampedX}px)`;
+}
+
+// ---------- Roaming controls ----------
+function initRoamingControls() {
+  const btnLeft  = document.getElementById('btn-left');
+  const btnRight = document.getElementById('btn-right');
+
+  if (btnLeft)  btnLeft.addEventListener('click',  () => movePlayer(-1));
+  if (btnRight) btnRight.addEventListener('click', () => movePlayer(1));
+
+  // Keyboard controls
+  document.addEventListener('keydown', e => {
+    if (document.getElementById('screen-study').classList.contains('active')) {
+      if (e.key === 'ArrowLeft')  movePlayer(-1);
+      if (e.key === 'ArrowRight') movePlayer(1);
+    }
+  });
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    if (!document.getElementById('screen-study').classList.contains('active')) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) movePlayer(dx < 0 ? 1 : -1);
+  });
+}
+
+function movePlayer(dir) {
+  const avatar = document.getElementById('player-avatar');
+  const newPos = state.playerPosition + dir;
+  if (newPos < 0 || newPos >= state.cabinSections) return;
+  state.playerPosition = newPos;
+  if (avatar) {
+    avatar.classList.add('walking');
+    setTimeout(() => avatar.classList.remove('walking'), 600);
+  }
+  updateCabinOffset();
+  // Check for nearby passengers
+  checkPlayerNearPassengers();
+}
+
+function checkPlayerNearPassengers() {
+  // If player is near a passenger section, show a quick hint
+  if (state.playerPosition === 0 || state.playerPosition === state.cabinSections - 1) {
+    showToast('You\'re at the end of the cabin! 🛫');
+  }
+}
+
+// ============================================================
+//  Passenger Interaction
+// ============================================================
+let currentPax = null;
+
+function openPaxModal(pax, section) {
+  currentPax = pax;
+  document.getElementById('pax-modal-emoji').textContent = pax.emoji;
+  document.getElementById('pax-modal-name').textContent = pax.name;
+  document.getElementById('pax-modal-doing').textContent = pax.doing;
+
+  // Initial greeting from passenger
+  const chatLines = document.getElementById('pax-chat-lines');
+  chatLines.innerHTML = '';
+  const greeting = PASSENGER_DIALOGUES[Math.floor(Math.random() * PASSENGER_DIALOGUES.length)];
+  appendChatLine(chatLines, greeting, 'pax');
+
+  // Build reply options
+  const replies = document.getElementById('pax-reply-options');
+  replies.innerHTML = '';
+  const replySet = PLAYER_REPLIES[Math.floor(Math.random() * PLAYER_REPLIES.length)];
+  replySet.forEach(r => {
+    const btn = document.createElement('button');
+    btn.className = 'pax-reply-btn';
+    btn.textContent = r;
+    btn.addEventListener('click', () => {
+      appendChatLine(chatLines, r, 'me');
+      // Passenger replies back
+      setTimeout(() => {
+        const paxReply = pax.replies[Math.floor(Math.random() * pax.replies.length)];
+        appendChatLine(chatLines, paxReply, 'pax');
+      }, 500);
+    });
+    replies.appendChild(btn);
+  });
+
+  document.getElementById('pax-modal-overlay').classList.add('visible');
+}
+
+function appendChatLine(container, text, who) {
+  const line = document.createElement('div');
+  line.className = `chat-line chat-${who}`;
+  line.textContent = text;
+  container.appendChild(line);
+  container.scrollTop = container.scrollHeight;
+}
+
+function closePaxModal() {
+  document.getElementById('pax-modal-overlay').classList.remove('visible');
+}
+
+// ============================================================
+//  Passenger Dialogue Bubbles
+// ============================================================
+let dialogueTimeout = null;
+function triggerDialogue(idx) {
+  const msg = PASSENGER_DIALOGUES[Math.floor(Math.random() * PASSENGER_DIALOGUES.length)];
+  const bubble = document.getElementById('dialogue-bubble');
+  const sections = document.querySelectorAll('.seat-row-section');
+  const section = sections[Math.min(idx, sections.length - 1)];
+  if (!section) return;
+
+  const viewport = document.querySelector('.cabin-viewport');
+  const rect   = section.getBoundingClientRect();
+  const vRect  = viewport ? viewport.getBoundingClientRect() : {left:0, top:0};
+
+  bubble.style.left = Math.max(5, rect.left - vRect.left + 10) + 'px';
+  bubble.style.top  = Math.max(5, rect.top  - vRect.top  - 55) + 'px';
+  bubble.textContent = msg;
+  bubble.classList.add('show');
+  clearTimeout(dialogueTimeout);
+  dialogueTimeout = setTimeout(() => bubble.classList.remove('show'), 3000);
+}
+
+function schedulePassengerDialogue() {
+  const delay = 15000 + Math.random() * 20000;
+  setTimeout(() => {
+    if (!state.isRunning) return;
+    const idx = Math.floor(Math.random() * state.cabinSections);
+    triggerDialogue(idx);
+    schedulePassengerDialogue();
+  }, delay);
+}
+
+// ============================================================
+//  Flight Announcements & Facts
+// ============================================================
+function scheduleFlightAnnouncements() {
+  // Announce every 3-8 minutes
+  const delay = 180000 + Math.random() * 300000;
+  setTimeout(() => {
+    if (!state.isRunning) return;
+    triggerFlightAnnouncement();
+    scheduleFlightAnnouncements();
+  }, delay);
+}
+
+function triggerFlightAnnouncement() {
+  // Pick a country we haven't announced recently
+  const available = ROUTE_COUNTRIES.filter(c => !state.announcedCountries.includes(c.name));
+  if (!available.length) { state.announcedCountries = []; return; }
+
+  const country = available[Math.floor(Math.random() * available.length)];
+  state.announcedCountries.push(country.name);
+  if (state.announcedCountries.length > 6) state.announcedCountries.shift();
+
+  const messages = [
+    `Now flying over ${country.name} ${country.flag}`,
+    `We are crossing ${country.name} ${country.flag} — ${Math.floor(35000 + Math.random()*2000)} ft altitude`,
+    `Scenic view of ${country.name} ${country.flag} below us!`,
+  ];
+  const msg = messages[Math.floor(Math.random() * messages.length)];
+  showAnnouncement(`✈️  ${msg}`);
+  playSound('ding');
+
+  // Sometimes show a fact along with the announcement
+  if (Math.random() > 0.5) {
+    setTimeout(() => showDestinationFact(), 4000);
+  }
+}
+
+function showAnnouncement(msg) {
+  const bar = document.getElementById('announcement-bar');
+  bar.textContent = msg;
+  bar.classList.add('show');
+  setTimeout(() => bar.classList.remove('show'), 5000);
+}
+
+function showDestinationFact() {
+  const dest = state.destCountry;
+  const facts = (dest && DESTINATION_FACTS[dest.code]) || DESTINATION_FACTS.DEFAULT;
+  const fact = facts[Math.floor(Math.random() * facts.length)];
+
+  document.getElementById('fact-text').textContent = fact;
+  const toast = document.getElementById('fact-toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 6000);
+}
+
+// ============================================================
+//  Flight Attendant Break System
+// ============================================================
+function scheduleAttendantOffer() {
+  // First offer after 20-40 min, then every 30-60 min
+  const delay = (20 + Math.random() * 20) * 60 * 1000;
+  // For demo: reduce to 30-60 seconds
+  const demoDelay = (30 + Math.random() * 30) * 1000;
+  state.faOfferTimeout = setTimeout(() => {
+    if (!state.isRunning) return;
+    triggerAttendantOffer();
+    scheduleAttendantOffer();
+  }, demoDelay);
+}
+
+function triggerAttendantOffer() {
+  // Animate flight attendant walking in the cabin
+  showAttendantWalkAnimation();
+
+  // Show offer after a short delay (FA walks to you)
+  setTimeout(() => {
+    if (!state.isRunning) return;
+    const offer = FA_OFFERS[Math.floor(Math.random() * FA_OFFERS.length)];
+    document.getElementById('fa-emoji').textContent = offer.emoji;
+    document.getElementById('fa-title').textContent = offer.title;
+    document.getElementById('fa-message').textContent = offer.message;
+    document.getElementById('fa-accept-btn').dataset.offerMsg = offer.accept;
+    document.getElementById('fa-accept-btn').dataset.offerType = offer.type;
+    document.getElementById('fa-modal-overlay').classList.add('visible');
+  }, 2500);
+}
+
+function showAttendantWalkAnimation() {
+  const viewport = document.querySelector('.cabin-viewport');
+  if (!viewport) return;
+  const fa = document.createElement('div');
+  fa.className = 'fa-walk-anim';
+  fa.textContent = '👩‍✈️';
+  fa.title = 'Flight attendant approaching...';
+  viewport.appendChild(fa);
+  // Remove after animation
+  setTimeout(() => fa.remove(), 6000);
+}
+
+function acceptFAOffer() {
+  const btn = document.getElementById('fa-accept-btn');
+  const msg = btn.dataset.offerMsg || 'Taking a break!';
+  const type = btn.dataset.offerType || 'water';
+  document.getElementById('fa-modal-overlay').classList.remove('visible');
+  // Pause the timer for a break
+  pauseTimerForBreak(msg, type);
+}
+
+function rejectFAOffer() {
+  document.getElementById('fa-modal-overlay').classList.remove('visible');
+  showToast('No problem! Back to studying! 📚');
+  showAnnouncement('✈️  Continuing our flight — study time!');
+}
+
+function pauseTimerForBreak(msg, type) {
+  if (!state.isRunning) return;
+  state.isPaused = true;
+  clearInterval(state.timerInterval);
+  document.getElementById('btn-pause').classList.add('hidden');
+  document.getElementById('btn-resume').classList.remove('hidden');
+  stopAmbientSound();
+
+  showToast(msg);
+  // Auto resume after 2 minutes
+  setTimeout(() => {
+    if (state.isPaused) {
+      resumeTimer();
+      showToast('Break over! Back to studying! ✈️');
+    }
+  }, 120000);
+
+  // Show cabin chime announcement
+  playSound('ding');
+  showAnnouncement(`✈️  ${msg} The captain reminds you to return to your seat.`);
+}
+
+// ============================================================
+//  Timer Logic
+// ============================================================
+function startTimer() {
+  if (state.isRunning) return;
+  state.isRunning = true;
+  state.isPaused  = false;
+  document.getElementById('btn-start').classList.add('hidden');
+  document.getElementById('btn-pause').classList.remove('hidden');
+  document.getElementById('btn-resume').classList.add('hidden');
+  showAnnouncement('✈️  Flight study session started! Wheels up!');
+  runTimer();
+}
+
+function pauseTimer() {
+  if (!state.isRunning || state.isPaused) return;
+  state.isPaused = true;
+  clearInterval(state.timerInterval);
+  document.getElementById('btn-pause').classList.add('hidden');
+  document.getElementById('btn-resume').classList.remove('hidden');
+  document.getElementById('pause-overlay').classList.add('visible');
+  // Render character in pause modal
+  renderCharacter('pause-char-svg', 'study');
+  stopAmbientSound();
+}
+
+function resumeTimer() {
+  state.isPaused = false;
+  document.getElementById('btn-resume').classList.add('hidden');
+  document.getElementById('btn-pause').classList.remove('hidden');
+  document.getElementById('pause-overlay').classList.remove('visible');
+  document.getElementById('fa-modal-overlay').classList.remove('visible');
+  runTimer();
+  startAmbientSound();
+}
+
+function runTimer() {
+  state.timerInterval = setInterval(() => {
+    if (state.remainingSeconds <= 0) {
+      clearInterval(state.timerInterval);
+      completeStudy();
+      return;
+    }
+    state.remainingSeconds--;
+    updateTimerDisplay();
+    updateProgress();
+
+    // Periodic fact every ~10 minutes
+    const elapsed = state.totalSeconds - state.remainingSeconds;
+    if (elapsed > 0 && elapsed % 600 === 0) {
+      showDestinationFact();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const s = state.remainingSeconds;
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  document.getElementById('timer-display').textContent = `${pad(h)}:${pad(m)}:${pad(sec)}`;
+}
+
+function updateProgress() {
+  const total   = state.totalSeconds;
+  const elapsed = total - state.remainingSeconds;
+  const pct     = total > 0 ? Math.min(100, (elapsed / total) * 100) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = Math.floor(pct) + '%';
+
+  // Trigger flight announcement at 25%, 50%, 75%
+  const pctInt = Math.floor(pct);
+  if ([25, 50, 75].includes(pctInt) && pctInt !== state.lastAnnouncementPct) {
+    state.lastAnnouncementPct = pctInt;
+    triggerFlightAnnouncement();
+  }
+}
+
+function pad(n) { return String(n).padStart(2,'0'); }
+
+function saveProgress() {
+  const saved = {
+    remainingSeconds: state.remainingSeconds,
+    totalSeconds: state.totalSeconds,
+    homeCode: state.homeCountry.code,
+    destCode: state.destCountry.code,
+    subject: state.studySubject,
+    character: state.character,
+    savedAt: Date.now()
+  };
+  localStorage.setItem('fsc_saved', JSON.stringify(saved));
+  showToast('Progress saved! ✅');
+}
+
+// ---------- Pause Action ----------
+function setPauseAction(action) {
+  state.pauseAction = action;
+  // Render character with the chosen action in the pause modal
+  renderCharacter('pause-char-svg', action);
+  const labels = { eating:'Eating 🍱', phone:'On the phone 📱', rest:'Resting 😴', stretch:'Stretching 🧘' };
+  showToast(`Character is ${labels[action] || action}`);
+}
+
+// ============================================================
+//  Complete Study
+// ============================================================
+function completeStudy() {
+  state.isRunning = false;
+  clearInterval(state.timerInterval);
+  stopAmbientSound();
+  clearTimeout(state.faOfferTimeout);
+
+  state.totalFlights++;
+  localStorage.setItem('fsc_flights', state.totalFlights);
+  updateStreak();
+
+  const entry = {
+    from: state.homeCountry.name,
+    to: state.destCountry.name,
+    hours: state.flightHours,
+    mins: state.flightMins,
+    subject: state.studySubject,
+    date: new Date().toLocaleDateString()
+  };
+  state.historyData.unshift(entry);
+  if (state.historyData.length > 20) state.historyData.pop();
+  localStorage.setItem('fsc_history', JSON.stringify(state.historyData));
+
+  showReward();
+}
+
+function updateStreak() {
+  const today = new Date().toDateString();
+  const s = state.streakData;
+  const lastDate = s.dates[s.dates.length - 1];
+  if (lastDate === today) return;
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (lastDate === yesterday.toDateString()) {
+    s.count++;
+  } else {
+    s.count = 1;
+  }
+  s.dates.push(today);
+  if (s.dates.length > 7) s.dates.shift();
+  state.streakData = s;
+  localStorage.setItem('fsc_streak', JSON.stringify(s));
+}
+
+// ============================================================
+//  Reward Screen
+// ============================================================
+function showReward() {
+  showScreen('screen-reward');
+  launchConfetti();
+
+  const type = Math.floor(Math.random() * 3);
+  let msg = '', trophy = '🏆';
+  if (type === 0) {
+    msg = REWARDS.jokes[Math.floor(Math.random() * REWARDS.jokes.length)];
+    trophy = '😂';
+  } else if (type === 1) {
+    msg = REWARDS.motivational[Math.floor(Math.random() * REWARDS.motivational.length)];
+    trophy = '🌟';
+  } else {
+    msg = REWARDS.celebration[Math.floor(Math.random() * REWARDS.celebration.length)];
+    trophy = '🎉';
+  }
+
+  document.getElementById('reward-trophy').textContent = trophy;
+  document.getElementById('reward-title').textContent  = type === 2 ? 'MISSION COMPLETE!' : 'Flight Complete!';
+  document.getElementById('reward-message').textContent = msg;
+  document.getElementById('reward-route').textContent   =
+    `${state.homeCountry.flag} ${state.homeCountry.name} → ${state.destCountry.flag} ${state.destCountry.name} • ${state.flightHours}h ${state.flightMins}m`;
+
+  const h = state.flightHours + (state.flightMins / 60);
+  document.getElementById('rstat-hours').textContent   = h.toFixed(1) + 'h';
+  document.getElementById('rstat-streak').textContent  = state.streakData.count;
+  document.getElementById('rstat-flights').textContent = state.totalFlights;
+
+  renderStreakPanel();
+  playSound('complete');
+}
+
+function renderStreakPanel() {
+  const dots = document.getElementById('streak-dots');
+  if (!dots) return;
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const today = new Date().getDay();
+  const s = state.streakData;
+  dots.innerHTML = '';
+  days.forEach((d, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'streak-dot' + (s.dates.length > 0 && i <= today ? ' filled' : '');
+    dot.textContent = d[0];
+    dot.title = d;
+    dots.appendChild(dot);
+  });
+}
+
+function launchConfetti() {
+  const colors = ['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#C77DFF','#FF9A3C'];
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.cssText = `
+        left:${Math.random()*100}vw; top:-10px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        width:${6+Math.random()*8}px; height:${6+Math.random()*8}px;
+        transform:rotate(${Math.random()*360}deg);
+        animation-delay:${Math.random()*1}s;
+        animation-duration:${2+Math.random()*2}s;
+      `;
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 4000);
+    }, i * 40);
+  }
+}
+
+function newFlight() {
+  state.isRunning = false;
+  clearInterval(state.timerInterval);
+  state.remainingSeconds = 0;
+  state.totalSeconds = 0;
+  state.wheelAngle = 0;
+  state.announcedCountries = [];
+  const from = document.getElementById('home-country').value;
+  state.homeCountry = from ? COUNTRIES.find(c => c.code === from) : null;
+  showScreen('screen-wheel');
+  buildWheel();
+  document.getElementById('spin-result').classList.add('hidden');
+}
+
+function goHome() {
+  state.isRunning = false;
+  clearInterval(state.timerInterval);
+  clearTimeout(state.faOfferTimeout);
+  showScreen('screen-landing');
+  loadStreak();
+}
+
+function confirmAbandon() {
+  if (confirm('Exit the flight? Your progress will be lost!')) {
+    clearInterval(state.timerInterval);
+    clearTimeout(state.faOfferTimeout);
+    state.isRunning = false;
+    stopAmbientSound();
+    showScreen('screen-landing');
+  }
+}
+
+// ---------- History & Streak Modals ----------
+function showHistory() {
+  const h = state.historyData;
+  if (!h.length) { showToast('No completed flights yet! 🛫'); return; }
+  let msg = 'Past flights:\n';
+  h.slice(0,5).forEach(e => {
+    msg += `✈️ ${e.from} → ${e.to} (${e.hours}h) - ${e.date}\n`;
+  });
+  alert(msg);
+}
+
+function showStreakInfo() {
+  alert(`🔥 Current streak: ${state.streakData.count} days\n🏆 Total flights: ${state.totalFlights}`);
+}
+
+// ============================================================
+//  Sound Effects (Web Audio API)
+// ============================================================
+function initAudio() {
+  if (state.audioCtx) return;
+  try {
+    state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  } catch(e) { console.warn('Audio not supported'); }
+}
+
+function startAmbientSound() {
+  initAudio();
+  if (!state.audioCtx) return;
+  try {
+    stopAmbientSound();
+    // Layered engine noise: white noise through low-pass + a low hum oscillator
+    const bufferSize = 2 * state.audioCtx.sampleRate;
+    const buffer = state.audioCtx.createBuffer(1, bufferSize, state.audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+    const noiseSource = state.audioCtx.createBufferSource();
+    noiseSource.buffer = buffer;
+    noiseSource.loop = true;
+
+    // Low-pass for rumble
+    const lpFilter = state.audioCtx.createBiquadFilter();
+    lpFilter.type = 'lowpass';
+    lpFilter.frequency.value = 280;
+    lpFilter.Q.value = 0.5;
+
+    const noiseGain = state.audioCtx.createGain();
+    noiseGain.gain.value = 0.035;
+
+    noiseSource.connect(lpFilter);
+    lpFilter.connect(noiseGain);
+
+    // Low hum oscillator
+    const humOsc = state.audioCtx.createOscillator();
+    humOsc.frequency.value = 110;
+    humOsc.type = 'sawtooth';
+    const humFilter = state.audioCtx.createBiquadFilter();
+    humFilter.type = 'lowpass';
+    humFilter.frequency.value = 150;
+    const humGain = state.audioCtx.createGain();
+    humGain.gain.value = 0.015;
+    humOsc.connect(humFilter);
+    humFilter.connect(humGain);
+
+    // Master gain
+    const masterGain = state.audioCtx.createGain();
+    masterGain.gain.value = 1;
+
+    noiseGain.connect(masterGain);
+    humGain.connect(masterGain);
+    masterGain.connect(state.audioCtx.destination);
+
+    noiseSource.start();
+    humOsc.start();
+
+    state.ambientNode = { noiseSource, humOsc, masterGain };
+  } catch(e) { console.warn('Ambient sound error', e); }
+}
+
+function stopAmbientSound() {
+  if (state.ambientNode) {
+    try {
+      const t = state.audioCtx.currentTime;
+      state.ambientNode.masterGain.gain.setTargetAtTime(0, t, 0.3);
+      setTimeout(() => {
+        try { state.ambientNode.noiseSource.stop(); } catch(e) {}
+        try { state.ambientNode.humOsc.stop(); } catch(e) {}
+      }, 600);
+    } catch(e) {}
+    state.ambientNode = null;
+  }
+}
+
+function playSound(type) {
+  initAudio();
+  if (!state.audioCtx) return;
+  try {
+    const osc = state.audioCtx.createOscillator();
+    const gain = state.audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(state.audioCtx.destination);
+
+    if (type === 'ding') {
+      // Classic cabin chime — two-tone
+      [880, 1109].forEach((freq, i) => {
+        const o = state.audioCtx.createOscillator();
+        const g = state.audioCtx.createGain();
+        o.connect(g); g.connect(state.audioCtx.destination);
+        o.frequency.value = freq;
+        o.type = 'sine';
+        const t = state.audioCtx.currentTime + i * 0.25;
+        g.gain.setValueAtTime(0.3, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+        o.start(t); o.stop(t + 0.9);
+      });
+    } else if (type === 'complete') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const o = state.audioCtx.createOscillator();
+        const g = state.audioCtx.createGain();
+        o.connect(g); g.connect(state.audioCtx.destination);
+        o.frequency.value = freq;
+        o.type = 'triangle';
+        const t = state.audioCtx.currentTime + i * 0.18;
+        g.gain.setValueAtTime(0.25, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+        o.start(t); o.stop(t + 0.5);
+      });
+    }
+    osc.start(); osc.stop(state.audioCtx.currentTime + 0.01);
+  } catch(e) {}
+}
+
+// ============================================================
+//  Toast Notifications
+// ============================================================
+let toastTimeout = null;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ============================================================
+//  Dark Mode
+// ============================================================
+document.getElementById('dark-toggle').addEventListener('click', () => {
+  document.body.classList.toggle('dark-mode');
+  const btn = document.getElementById('dark-toggle');
+  btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  localStorage.setItem('fsc_dark', document.body.classList.contains('dark-mode') ? '1' : '0');
+});
+if (localStorage.getItem('fsc_dark') === '1') {
+  document.body.classList.add('dark-mode');
+  document.getElementById('dark-toggle').textContent = '☀️';
+}
+
+// ============================================================
+//  Load saved progress
+// ============================================================
+window.addEventListener('load', () => {
+  const saved = localStorage.getItem('fsc_saved');
+  if (saved) {
+    try {
+      const s = JSON.parse(saved);
+      const age = (Date.now() - s.savedAt) / 1000 / 60;
+      if (age < 120) {
+        const fromC = COUNTRIES.find(c => c.code === s.homeCode);
+        const toC   = COUNTRIES.find(c => c.code === s.destCode);
+        if (fromC && toC) {
+          const resume = confirm(
+            `Resume saved session?\n${fromC.flag} ${fromC.name} → ${toC.flag} ${toC.name}\n` +
+            `${Math.floor(s.remainingSeconds/3600)}h ${Math.floor((s.remainingSeconds%3600)/60)}m remaining`
+          );
+          if (resume) {
+            state.homeCountry = fromC;
+            state.destCountry = toC;
+            state.totalSeconds = s.totalSeconds;
+            state.remainingSeconds = s.remainingSeconds;
+            state.studySubject = s.subject;
+            state.character = s.character || state.character;
+            state.flightHours = Math.floor(s.totalSeconds / 3600);
+            state.flightMins  = Math.round((s.totalSeconds % 3600) / 60);
+            document.getElementById('home-country').value = s.homeCode;
+            goToStudy();
+            return;
+          }
+        }
+      }
+    } catch(e) {}
+  }
+});
+</script>
+</body>
+</html>
